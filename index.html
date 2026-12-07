@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist VR · Inspección de Tractocamión</title>
+<style>
+:root{--mag:#941B80;--mag2:#c13aa8;--teal:#0096AE;--gold:#C3A454;--bg:#0f0d14;--card:#1a1722;--txt:#ece9f1;--mut:#a9a3b5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--teal)}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.8rem 6vw;background:rgba(15,13,20,.85);backdrop-filter:blur(8px);border-bottom:1px solid #2a2533}
+nav img{height:38px}
+nav ul{display:flex;gap:1.4rem;list-style:none}
+nav a{color:var(--txt);text-decoration:none;font-size:.95rem;opacity:.8}
+nav a:hover{opacity:1;color:var(--mag2)}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;padding:0 6vw;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,transparent 80%),linear-gradient(0deg,var(--bg),transparent 30%)}
+.hero-c{position:relative;z-index:2;max-width:640px}
+.tag{display:inline-block;background:var(--mag);padding:.25rem .8rem;border-radius:99px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin-bottom:1rem}
+h1 span{color:var(--mag2)}
+.hero p{font-size:1.15rem;color:var(--mut);margin-bottom:1.8rem}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:10px;background:var(--mag);color:#fff;text-decoration:none;font-weight:600;margin-right:.6rem}
+.btn.o{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+section{padding:5rem 6vw}
+h2{font-size:2rem;margin-bottom:.6rem}
+.sub{color:var(--mut);max-width:760px;margin-bottom:2.5rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+.stat{background:var(--card);border-radius:14px;padding:1.2rem;border-top:3px solid var(--mag)}
+.stat b{display:block;font-size:2rem;color:var(--mag2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid #2a2533;transition:.2s}
+.card:hover{border-color:var(--mag);transform:translateY(-3px)}
+.card h3{margin-bottom:.4rem;font-size:1.1rem}
+.card p{color:var(--mut);font-size:.95rem}
+.ico{display:block;width:36px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mag),var(--teal));margin-bottom:1rem}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+.task{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #2a2533}
+.task img{width:100%;height:110px;object-fit:cover;display:block}
+.task .noimg{height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--mag),var(--teal));font-size:2.4rem}
+.task div.t{padding:.7rem .9rem}
+.task b{display:block;font-size:.95rem}
+.task small{color:var(--mut)}
+.flow{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.step{background:var(--card);border-radius:14px;padding:1.3rem;position:relative;padding-top:2.6rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:1rem;left:1.3rem;width:28px;height:28px;border-radius:50%;background:var(--mag);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.step h3{font-size:1rem;margin-bottom:.3rem}
+.step p{color:var(--mut);font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.gal figure{background:var(--card);border-radius:14px;overflow:hidden}
+.gal img,.gal video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{padding:.7rem 1rem;font-size:.9rem;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tabs button{background:var(--card);color:var(--txt);border:1px solid #2a2533;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem}
+.tabs button.on{background:var(--mag);border-color:var(--mag)}
+.player{display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem;align-items:start}
+.player video{width:100%;border-radius:14px;background:#000}
+.player .txt{background:var(--card);border-radius:14px;padding:1.5rem}
+.player .txt h3{color:var(--mag2);margin-bottom:.6rem}
+.player .txt p{color:var(--mut)}
+.tech{display:flex;flex-wrap:wrap;gap:.6rem}
+.tech span{background:var(--card);border:1px solid #2a2533;padding:.45rem .9rem;border-radius:99px;font-size:.9rem}
+.tech span b{color:var(--teal);font-weight:600}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}
+.arch .card code{color:var(--teal);font-size:.85rem}
+.score{display:flex;gap:2rem;flex-wrap:wrap;align-items:center}
+.score img{max-width:420px;width:100%;border-radius:14px}
+.score ul{list-style:none;color:var(--mut)}
+.score li{padding:.35rem 0}
+.score li::before{content:"✔ ";color:var(--teal)}
+footer{padding:3rem 6vw;text-align:center;color:var(--mut);border-top:1px solid #2a2533;font-size:.9rem}
+footer img{height:60px;margin-bottom:1rem;opacity:.8}
+.alt{background:#14111b}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:70px}
+nav{gap:1rem;flex-wrap:wrap}
+.ptabs{display:flex;gap:.5rem;overflow-x:auto;max-width:100%;margin-right:auto}
+.ptabs button{background:none;color:var(--txt);border:1px solid var(--teal);padding:.35rem 1rem;border-radius:99px;cursor:pointer;white-space:nowrap;font:inherit;font-size:.9rem}
+.ptabs button.on{background:var(--mag);border-color:var(--mag)}
+nav a.on{opacity:1;color:var(--gold)}
+.bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--mag),var(--teal),var(--gold))}
+.project[hidden]{display:none}
+.stat b{color:var(--gold)}
+.rv{opacity:0;translate:0 80px;transition:opacity .9s ease-out var(--d),translate .9s cubic-bezier(.2,.7,.2,1) var(--d),transform .2s,border-color .2s}
+.rv.in{opacity:1;translate:0 0}
+.hero-c>*{animation:sube .8s both}
+.hero-c>:nth-child(2){animation-delay:.15s}
+.hero-c>:nth-child(3){animation-delay:.3s}
+.hero-c>:nth-child(n+4){animation-delay:.45s}
+@keyframes sube{from{opacity:0;translate:0 30px}}
+@media(max-width:800px){nav ul{width:100%;overflow-x:auto;white-space:nowrap}.player{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="assets/logo.png" alt="Quálitas">
+  <div class="ptabs"></div>
+  <ul></ul>
+  <div class="bar"></div>
+</nav>
+
+<!-- Cada proyecto es un <article class="project">. Las pestañas y el menú se generan solos:
+     data-name = pestaña; <section id="único" data-nav="texto"> = enlace del menú. -->
+<main>
+<article class="project" data-name="Checklist VR">
+<header class="hero">
+  <video src="assets/video_2.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-c">
+    <span class="tag">Realidad Virtual · Capacitación</span>
+    <h1>Checklist <span>VR</span><br>Inspección de Tractocamión</h1>
+    <p>Simulador inmersivo para aprender a realizar la revisión pre-viaje de un tractocamión Kenworth T680 usando solo tus manos. Detecta fallas, repórtalas y obtén tu calificación.</p>
+    <a class="btn" href="#tutorial">Ver demo</a>
+    <a class="btn o" href="https://github.com/Jordansom/Checklist" target="_blank">Repositorio</a>
+  </div>
+</header>
+
+<section id="proyecto" data-nav="Proyecto">
+  <h2>¿Qué es Checklist VR?</h2>
+  <p class="sub">Es una experiencia de entrenamiento en realidad virtual desarrollada en Unity para Quálitas. El usuario camina alrededor de un tractocamión a escala real y realiza el checklist de seguridad: luces, llantas, motor, batería, documentos, claxon, espejos y más. En cada partida aparecen fallas al azar que el usuario debe descubrir y reportar desde un celular virtual. Al terminar, el sistema muestra un panel de resultados con porcentaje, calificación y estrellas.</p>
+  <div class="stats">
+    <div class="stat"><b>15</b>Puntos de revisión</div>
+    <div class="stat"><b>12</b>Fallas posibles</div>
+    <div class="stat"><b>1–3</b>Fallas al azar por partida</div>
+    <div class="stat"><b>7</b>Pasos de tutorial con voz</div>
+    <div class="stat"><b>2</b>Plataformas: VR y celular</div>
+  </div>
+</section>
+
+<section id="tareas" class="alt" data-nav="Revisiones">
+  <h2>Puntos de revisión</h2>
+  <p class="sub">Cada componente del camión es una tarea de la lista. Algunas se completan inspeccionando visualmente, otras requieren usar herramientas como el martillo, el manómetro o el espejo con mango.</p>
+  <div class="tasks">
+    <div class="task"><img src="assets/icons/Icono_Motor.png" alt=""><div class="t"><b>Motor</b><small>Abrir cofre y buscar derrames o desgaste</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_bateria.png" alt=""><div class="t"><b>Batería</b><small>Inspección visual del estado</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_rueda_derecha.png" alt=""><div class="t"><b>Llanta derecha</b><small>Presión con manómetro y golpe con martillo</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_llanta_izquierda.png" alt=""><div class="t"><b>Llanta izquierda</b><small>Presión con manómetro y golpe con martillo</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_Luces.png" alt=""><div class="t"><b>Luces</b><small>Accionar cada grupo de luces</small></div></div>
+    <div class="task"><img src="assets/icons/icono_luz_delantera_derecha.png" alt=""><div class="t"><b>Luces delanteras</b><small>Izquierda y derecha</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_Retrovisor_derecho.png" alt=""><div class="t"><b>Espejos retrovisores</b><small>Izquierdo y derecho</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_parabrisas.png" alt=""><div class="t"><b>Limpiaparabrisas</b><small>Activar la palanca en cabina</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_craxon.png" alt=""><div class="t"><b>Claxon</b><small>Presionar y comprobar que suene</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_Documentacion.png" alt=""><div class="t"><b>Documentos</b><small>Tarjeta de circulación, póliza, verificación, manual</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_Chekeo_automatico.png" alt=""><div class="t"><b>Chequeo electrónico</b><small>Secuencia de encendido del tablero</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_quinta_rueda.png" alt=""><div class="t"><b>Quinta rueda</b><small>Inspección visual</small></div></div>
+    <div class="task"><img src="assets/icons/Icono_objetos_misteriosos.png" alt=""><div class="t"><b>Objetos sospechosos</b><small>Encontrarlos y retirarlos con la mano</small></div></div>
+  </div>
+</section>
+
+<section id="funciones" data-nav="Funciones">
+  <h2>Funciones principales</h2>
+  <p class="sub">Todo está diseñado para que la experiencia sea natural, sin controles: el usuario usa sus propias manos gracias al hand tracking del visor.</p>
+  <div class="grid">
+    <div class="card"><span class="ico"></span><h3>Hand tracking sin controles</h3><p>Agarrar con el puño, tocar botones con el dedo índice y caminar físicamente alrededor del camión. Contorno magenta al acercar la mano a un objeto.</p></div>
+    <div class="card"><span class="ico"></span><h3>Fallas aleatorias</h3><p>En cada partida se activan entre 1 y 3 fallas al azar (raspones, luces rotas, claxon sin sonido, derrames, documentos faltantes, limpiaparabrisas dañado…).</p></div>
+    <div class="card"><span class="ico"></span><h3>Herramientas en el cinturón</h3><p>Martillo, manómetro y celular viven en un cinturón virtual en la cadera. Salen solos cuando una revisión los necesita y regresan al terminar.</p></div>
+    <div class="card"><span class="ico"></span><h3>Celular / tablet virtual</h3><p>Lista de tareas con progreso, panel de reportes de fallas y botón de “Terminado”. Se usa tocando la pantalla con el dedo.</p></div>
+    <div class="card"><span class="ico"></span><h3>Cabina y cofre interactivos</h3><p>Subir a la cabina por la escalera, abrir el cofre con su seguro animado, accionar palancas, luces, claxon y tablero digital con secuencia de encendido.</p></div>
+    <div class="card"><span class="ico"></span><h3>Cambiar posición del camión</h3><p>Reubicar el camión en tu espacio real con botones de dirección o con gestos de las manos (puño izquierdo mueve, puño derecho gira).</p></div>
+    <div class="card"><span class="ico"></span><h3>Ayuda por inactividad</h3><p>Si el usuario tarda demasiado, se resaltan automáticamente las tareas que siguen pendientes.</p></div>
+    <div class="card"><span class="ico"></span><h3>Versión para celular</h3><p>Escena alternativa sin visor: giroscopio para mirar, joystick táctil para caminar y toque para interactuar.</p></div>
+    <div class="card"><span class="ico"></span><h3>Calificación final</h3><p>Panel de resultados con componentes logrados, fallas reportadas, reportes falsos, promedio, estrellas (0–3) y lista de pendientes.</p></div>
+  </div>
+</section>
+
+<section id="tutorial" class="alt" data-nav="Tutorial">
+  <h2>Tutorial integrado</h2>
+  <p class="sub">Antes de empezar, el usuario puede ver un tutorial dentro de la VR con video, locución en voz y pestañas por tema.</p>
+  <div class="tutorial" data-tutorial="checklist">
+    <div class="tabs"></div>
+    <div class="player">
+      <video controls muted playsinline preload="metadata"></video>
+      <div class="txt"><h3></h3><p></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Cómo se juega</h2>
+  <p class="sub">El flujo completo de una sesión de entrenamiento.</p>
+  <div class="flow">
+    <div class="step"><h3>Menú principal</h3><p>Comenzar, Tutorial, Opciones (volumen y brillo), Créditos y Salir.</p></div>
+    <div class="step"><h3>Elegir camión</h3><p>Se activa el tractocamión y se sortean las fallas de la partida.</p></div>
+    <div class="step"><h3>Inspeccionar</h3><p>Recorrer el camión, usar herramientas y completar cada revisión (señal verde + sonido).</p></div>
+    <div class="step"><h3>Reportar fallas</h3><p>Marcar en el celular los componentes dañados. Los reportes falsos restan puntos.</p></div>
+    <div class="step"><h3>Terminar</h3><p>Tocar “Terminado” y ver la calificación obtenida.</p></div>
+  </div>
+</section>
+
+<section id="galeria" class="alt" data-nav="Galería">
+  <h2>Galería</h2>
+  <p class="sub">Capturas reales del proyecto dentro de Unity.</p>
+  <div class="gal">
+    <figure><img src="assets/g-tablet.jpg" alt=""><figcaption>Lista de tareas en el celular virtual</figcaption></figure>
+    <figure><img src="assets/g-cofre.jpg" alt=""><figcaption>Revisión de presión con el manómetro</figcaption></figure>
+    <figure><img src="assets/g-tareas.jpg" alt=""><figcaption>Inspección visual en progreso</figcaption></figure>
+    <figure><img src="assets/g-reporte.jpg" alt=""><figcaption>Panel de reportes de fallas</figcaption></figure>
+    <figure><img src="assets/g-posicion.jpg" alt=""><figcaption>Cambiar posición – modo manos</figcaption></figure>
+    <figure><img src="assets/g-final.jpg" alt=""><figcaption>Resultados y calificación</figcaption></figure>
+    <figure><img src="assets/g-manos.jpg" alt=""><figcaption>Espejo con mango para revisar debajo</figcaption></figure>
+    <figure><img src="assets/g-llanta.jpg" alt=""><figcaption>Reporte de batería</figcaption></figure>
+    <figure><img src="assets/dashboard.png" alt=""><figcaption>Referencia del chequeo electrónico del tablero</figcaption></figure>
+  </div>
+</section>
+
+<section id="tecnologia" data-nav="Tecnología">
+  <h2>Tecnología</h2>
+  <p class="sub">Construido con Unity 6 y el ecosistema XR de Unity, apuntando a visores Meta Quest mediante OpenXR.</p>
+  <div class="tech">
+    <span><b>Unity</b> 6000.5</span>
+    <span><b>C#</b> 85 scripts propios</span>
+    <span><b>URP</b> Universal Render Pipeline</span>
+    <span><b>XR Interaction Toolkit</b> 3.5</span>
+    <span><b>XR Hands</b> hand tracking</span>
+    <span><b>OpenXR</b> + Meta OpenXR</span>
+    <span><b>AR Foundation</b></span>
+    <span><b>Input System</b></span>
+    <span><b>TextMesh Pro</b></span>
+    <span><b>Substance 3D</b> texturas</span>
+    <span><b>Maya / FBX</b> modelos</span>
+  </div>
+  <div class="arch">
+    <div class="card"><h3>Núcleo</h3><p><code>ChecklistManager</code>, <code>ChecklistComponent</code> e <code>ICheckAction</code>: cada tarea valida sus acciones y notifica el progreso.</p></div>
+    <div class="card"><h3>Fallas</h3><p><code>FaultManager</code> sortea las <code>ChecklistFault</code> activas y lleva el puntaje de reportes.</p></div>
+    <div class="card"><h3>Acciones</h3><p>Martillo, presión, luces, claxon, documentos, limpiaparabrisas, video del tablero, objetos sospechosos e inspección visual.</p></div>
+    <div class="card"><h3>Interfaz</h3><p>Tablet de cinturón, panel de reportes, panel final, menú principal y tutorial generados con herramientas de editor propias.</p></div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="Quálitas"><br>
+  Checklist VR · Simulador de inspección de tractocamión · Desarrollado en Unity <br>
+</footer>
+</article>
+
+<article class="project" data-name="Próximo proyecto" hidden>
+<section id="p2-info" data-nav="Proyecto">
+  <h2>Próximo proyecto</h2>
+  <p class="sub">Descripción pendiente.</p>
+</section>
+</article>
+</main>
+
+<script>
+const tutorials={checklist:[
+ ["Tus manos y cómo moverte","video_1.mp4","Bienvenido. Antes de comenzar, revisa que tengas espacio libre a tu alrededor. En este recorrido no usas controles: usas tus propias manos. Muéstralas frente al visor y espera a verlas en la escena. Para moverte alrededor del tractocamión, simplemente camina."],
+ ["Herramientas y puntos de revisión","video_2.mp4","Tienes disponibles un celular, un martillo y un espejo con mango. Para tomar una, acerca tu mano y ciérrala en forma de puño. Cuando una tarea quede completada verás una señal verde y escucharás un sonido de confirmación. Puedes colgar el martillo y el celular en tu cintura."],
+ ["Lista de tareas","video_4.mp4","Cada vez que completes una revisión, esta se marcará automáticamente como completada en la lista de tareas. Consúltala para saber qué ya hiciste y qué te falta."],
+ ["Reportes","video_5_actualizado.mp4","Si notas que una parte del camión está dañada o no funciona bien, abre el panel de Reportes en tu celular y toca su casilla para reportarlo. Reporta solo lo que realmente tenga falla; de lo contrario, se te restarán puntos."],
+ ["Cambiar posición","video_6_actualizado.mp4","Si el camión quedó mal ubicado en tu espacio, toca el botón Cambiar posición en tu celular y reacomódalo con botones o con tus manos."],
+ ["Terminar y ver tu calificación","video_7.mp4","Cuando hayas completado tus revisiones y reportes, desliza la lista hasta el final y toca TERMINADO. El sistema te mostrará la calificación obtenida. Mucha suerte."]
+]};
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const boton=(texto,caja,fn)=>{const b=document.createElement('button');b.textContent=texto;b.onclick=fn;caja.appendChild(b);};
+
+// Tutoriales: el video solo se reproduce cuando está en pantalla
+const verVideo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.5});
+$$('.tutorial').forEach(t=>{
+  const steps=tutorials[t.dataset.tutorial],tabs=t.querySelector('.tabs'),v=t.querySelector('video');
+  const player=t.querySelector('.player'),marco=document.createElement('div');
+  marco.style.cssText='position:relative;overflow:hidden';player.before(marco);marco.appendChild(player);
+  let previo=0;
+  // Copia del paso actual que sale deslizándose mientras entra el nuevo
+  const deslizar=dir=>{
+    $$('.fantasma',marco).forEach(f=>f.remove());
+    player.getAnimations().forEach(a=>a.cancel());
+    const copia=player.cloneNode(true),foto=document.createElement('canvas');
+    foto.width=v.videoWidth||16;foto.height=v.videoHeight||9;
+    foto.getContext('2d').drawImage(v,0,0,foto.width,foto.height);
+    foto.style.cssText=`width:100%;height:${v.offsetHeight}px;border-radius:14px;background:#000`;
+    copia.querySelector('video').replaceWith(foto);
+    copia.classList.add('fantasma');
+    copia.style.cssText='position:absolute;top:0;left:0;width:100%;pointer-events:none';
+    marco.appendChild(copia);
+    const op={duration:600,easing:'ease-in-out'},x=n=>({transform:`translateX(${n}%)`});
+    copia.animate([x(0),x(-105*dir)],{...op,fill:'forwards'}).onfinish=()=>copia.remove();
+    player.animate([x(105*dir),x(0)],op);
+  };
+  const show=i=>{if(i!==previo)deslizar(i>previo?1:-1);previo=i;
+    $$('button',tabs).forEach((b,j)=>b.classList.toggle('on',i===j));v.src='assets/'+steps[i][1];t.querySelector('h3').textContent=steps[i][0];t.querySelector('.txt p').textContent=steps[i][2];};
+  steps.forEach((s,i)=>boton((i+1)+'. '+s[0],tabs,()=>{show(i);v.play().catch(()=>{});}));
+  show(0);verVideo.observe(v);
+});
+
+// Animaciones al hacer scroll
+const contar=b=>{const n=+(b.dataset.n??=b.textContent);if(!n)return;let t0;const paso=t=>{t0??=t;const k=Math.min((t-t0)/1000,1);b.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(paso);};requestAnimationFrame(paso);};
+const aparecer=new IntersectionObserver(es=>es.forEach(e=>{
+  const el=e.target;
+  if(e.isIntersecting){
+    if(el.matches('.stat')&&!el.classList.contains('in'))contar(el.querySelector('b'));
+    el.classList.add('in');
+  }else if(e.boundingClientRect.top>innerHeight/2)el.classList.remove('in'); // sale por abajo: se oculta
+}),{rootMargin:'0px 0px -100px 0px'});
+$$('.project h2,.sub,.stat,.task,.card,.step,figure,.tech span,.tutorial,.score').forEach(el=>{
+  el.style.setProperty('--d',([...el.parentElement.children].indexOf(el)%5)*.1+'s');
+  el.classList.add('rv');aparecer.observe(el);
+});
+
+// Barra de avance, parallax y sección activa
+const proyectos=$$('.project'),menu=document.querySelector('nav ul'),ptabs=document.querySelector('.ptabs'),bar=document.querySelector('.bar');
+let actual;
+function alBajar(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  const v=actual.querySelector('.hero video');
+  if(v&&!quieto)v.style.translate=`0 ${scrollY*.3}px`;
+  const s=$$('section[data-nav]',actual).filter(s=>s.getBoundingClientRect().top<innerHeight/2).pop();
+  $$('a',menu).forEach(a=>a.classList.toggle('on',!!s&&a.hash==='#'+s.id));
+}
+function abrir(i){
+  actual=proyectos[i];
+  proyectos.forEach(p=>{p.hidden=p!==actual;$$('video',p).forEach(v=>p.hidden?v.pause():v.autoplay&&v.play().catch(()=>{}));});
+  $$('button',ptabs).forEach((b,j)=>b.classList.toggle('on',i===j));
+  menu.innerHTML=$$('section[data-nav]',actual).map(s=>`<li><a href="#${s.id}">${s.dataset.nav}</a></li>`).join('');
+  scrollTo({top:0,behavior:'instant'});alBajar();
+}
+proyectos.forEach((p,i)=>boton(p.dataset.name,ptabs,()=>abrir(i)));
+addEventListener('scroll',alBajar,{passive:true});
+abrir(0);
+</script>
+</body>
+</html>
