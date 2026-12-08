@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accidentes Más Comunes VR · Educación Vial</title>
+<style>
+:root{--mag:#941B80;--mag2:#c13aa8;--teal:#1ba3a8;--bg:#0f0d14;--card:#1a1722;--txt:#ece9f1;--mut:#a9a3b5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--teal)}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.8rem 6vw;background:rgba(15,13,20,.85);backdrop-filter:blur(8px);border-bottom:1px solid #2a2533}
+nav img{height:38px}
+nav ul{display:flex;gap:1.4rem;list-style:none}
+nav a{color:var(--txt);text-decoration:none;font-size:.95rem;opacity:.8}
+nav a:hover{opacity:1;color:var(--mag2)}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;padding:0 6vw;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,transparent 80%),linear-gradient(0deg,var(--bg),transparent 30%)}
+.hero-c{position:relative;z-index:2;max-width:640px}
+.tag{display:inline-block;background:var(--mag);padding:.25rem .8rem;border-radius:99px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin-bottom:1rem}
+h1 span{color:var(--mag2)}
+.hero p{font-size:1.15rem;color:var(--mut);margin-bottom:1.8rem}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:10px;background:var(--mag);color:#fff;text-decoration:none;font-weight:600;margin-right:.6rem;border:0;cursor:pointer;font-size:1rem}
+.btn.o{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+section{padding:5rem 6vw}
+h2{font-size:2rem;margin-bottom:.6rem}
+.sub{color:var(--mut);max-width:760px;margin-bottom:2.5rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+.stat{background:var(--card);border-radius:14px;padding:1.2rem;border-top:3px solid var(--mag)}
+.stat b{display:block;font-size:2rem;color:var(--mag2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid #2a2533;transition:.2s}
+.card:hover{border-color:var(--mag);transform:translateY(-3px)}
+.card h3{margin-bottom:.4rem;font-size:1.1rem}
+.card p{color:var(--mut);font-size:.95rem}
+.ico{display:block;width:36px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mag),var(--teal));margin-bottom:1rem}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.task{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #2a2533;cursor:pointer;transition:.2s}
+.task:hover{border-color:var(--mag);transform:translateY(-3px)}
+.task img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.task div.t{padding:.7rem .9rem}
+.task b{display:block;font-size:.95rem}
+.task small{color:var(--mut)}
+.flow{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.step{background:var(--card);border-radius:14px;padding:1.3rem;position:relative;padding-top:3rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:1rem;left:1.3rem;width:28px;height:28px;border-radius:50%;background:var(--mag);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.step h3{font-size:1rem;margin-bottom:.3rem}
+.step p{color:var(--mut);font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.gal figure{background:var(--card);border-radius:14px;overflow:hidden}
+.gal img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{padding:.7rem 1rem;font-size:.9rem;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tabs button{background:var(--card);color:var(--txt);border:1px solid #2a2533;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem}
+.tabs button.on{background:var(--mag);border-color:var(--mag)}
+.tabs button:disabled{opacity:.4;cursor:default}
+.viewer{position:relative;width:100%;aspect-ratio:16/9;max-height:75vh;border-radius:16px;overflow:hidden;background:#000 url(assets/ciudad.jpg) center/cover}
+.viewer canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(15,13,20,.6);text-align:center;padding:1rem}
+.overlay p{color:var(--mut);max-width:460px}
+.bar{width:280px;height:8px;background:#2a2533;border-radius:4px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--teal))}
+.hint{position:absolute;left:1rem;bottom:1rem;background:rgba(15,13,20,.75);padding:.4rem .8rem;border-radius:8px;font-size:.85rem;color:var(--mut);display:none}
+.desc{margin-top:1rem;background:var(--card);border-radius:14px;padding:1.2rem 1.5rem;display:none}
+.desc h3{color:var(--mag2);margin-bottom:.3rem}
+.desc p{color:var(--mut)}
+.tech{display:flex;flex-wrap:wrap;gap:.6rem}
+.tech span{background:var(--card);border:1px solid #2a2533;padding:.45rem .9rem;border-radius:99px;font-size:.9rem}
+.tech span b{color:var(--teal);font-weight:600}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}
+.arch .card code{color:var(--teal);font-size:.85rem}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.split img{width:100%;border-radius:14px}
+.split ul{list-style:none;color:var(--mut)}
+.split li{padding:.35rem 0}
+.split li::before{content:"✔ ";color:var(--teal)}
+footer{padding:3rem 6vw;text-align:center;color:var(--mut);border-top:1px solid #2a2533;font-size:.9rem}
+footer img{height:60px;margin-bottom:1rem;opacity:.8}
+.alt{background:#14111b}
+@media(max-width:800px){nav ul{display:none}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="../assets/logo.png" alt="Quálitas">
+  <ul>
+    <li><a href="#proyecto">Proyecto</a></li>
+    <li><a href="#accidentes">Accidentes</a></li>
+    <li><a href="#visor">Visor 3D</a></li>
+    <li><a href="#funciones">Funciones</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#tecnologia">Tecnología</a></li>
+    <li><a href="../">Checklist VR</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="assets/ciudad.jpg" alt="">
+  <div class="hero-c">
+    <span class="tag">Realidad Virtual · Educación Vial</span>
+    <h1>Accidentes <span>Más Comunes</span><br>en VR</h1>
+    <p>Una ciudad virtual donde puedes ver, desde distintos ángulos, cómo ocurren los accidentes de tránsito más frecuentes y qué maniobras los provocan, para aprender a evitarlos.</p>
+    <a class="btn" href="#visor">Ver en 3D</a>
+    <a class="btn o" href="https://github.com/Jordansom/accidentes_mas_comunes" target="_blank">Repositorio</a>
+  </div>
+</header>
+
+<section id="proyecto">
+  <h2>¿Qué es Accidentes Más Comunes?</h2>
+  <p class="sub">Es una experiencia de realidad virtual en Unity, hecha para Quálitas, que recrea en 3D los accidentes viales más frecuentes dentro de una ciudad. Desde un menú, el usuario elige un tipo de accidente y en una tablet virtual consulta la regla de tránsito que aplica. Después reproduce la animación del choque y la puede ver desde una vista aérea o desde el punto de vista de cada automóvil. Al final responde un quiz que le marca si su respuesta fue correcta o incorrecta.</p>
+  <div class="stats">
+    <div class="stat"><b>11</b>Escenarios de accidente</div>
+    <div class="stat"><b>55</b>Animaciones</div>
+    <div class="stat"><b>7+</b>Vehículos 3D</div>
+    <div class="stat"><b>2</b>Tipos de vista: aérea y automóvil</div>
+    <div class="stat"><b>1</b>Ciudad completa</div>
+  </div>
+</section>
+
+<section id="accidentes" class="alt">
+  <h2>Escenarios de accidente</h2>
+  <p class="sub">Cada escenario está en el menú principal y tiene su animación, sus flechas de dirección y su ficha explicativa. Toca uno para verlo en el visor 3D.</p>
+  <div class="tasks" id="cards"></div>
+</section>
+
+<section id="visor">
+  <h2>Visor 3D interactivo</h2>
+  <p class="sub">Esta es la escena real del proyecto: la ciudad, los vehículos y sus animaciones. Elige un accidente para reproducirlo y usa el mouse para girar, acercar o mover la cámara.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="viewer" id="viewer">
+    <canvas id="c"></canvas>
+    <div class="overlay" id="ov">
+      <p>La escena completa pesa unos 80 MB. Al cargarla podrás recorrer la ciudad y reproducir cada accidente.</p>
+      <button class="btn" id="load">Cargar escena 3D</button>
+      <div class="bar" id="bar"><i></i></div>
+    </div>
+    <div class="hint" id="hint">Arrastra para girar · Rueda para acercar · Clic derecho para mover</div>
+  </div>
+  <div class="desc" id="desc"><h3 id="dt"></h3><p id="dp"></p></div>
+</section>
+
+<section id="funciones" class="alt">
+  <h2>Funciones principales</h2>
+  <p class="sub">La experiencia está pensada para aprender viendo: el usuario observa cada accidente desde varios ángulos y luego pone a prueba lo que aprendió.</p>
+  <div class="grid">
+    <div class="card"><span class="ico"></span><h3>Menú de accidentes</h3><p>Un panel con la marca Quálitas, dentro de la ciudad, para elegir cualquiera de los 11 escenarios.</p></div>
+    <div class="card"><span class="ico"></span><h3>Tablet con fichas</h3><p>Cada accidente tiene una ficha ilustrada con la regla de tránsito que aplica, y botones para reproducir, regresar o cambiar de vista.</p></div>
+    <div class="card"><span class="ico"></span><h3>Vista aérea</h3><p>Muestra el accidente desde arriba para entender la trayectoria completa de cada vehículo.</p></div>
+    <div class="card"><span class="ico"></span><h3>Vista desde el automóvil</h3><p>Pone al usuario en el lugar de cada conductor para ver el accidente desde su perspectiva.</p></div>
+    <div class="card"><span class="ico"></span><h3>Flechas de dirección</h3><p>Flechas de colores en el piso que marcan hacia dónde va cada vehículo antes del impacto.</p></div>
+    <div class="card"><span class="ico"></span><h3>Quiz de comprensión</h3><p>Preguntas después de cada video, con animación de respuesta correcta o incorrecta.</p></div>
+    <div class="card"><span class="ico"></span><h3>Peatones animados</h3><p>Personajes que caminan, cruzan y reaccionan, por ejemplo en el escenario de atropello.</p></div>
+    <div class="card"><span class="ico"></span><h3>Ciudad realista</h3><p>Calles, cruceros, semáforos, señales, edificios y autos de fondo que dan contexto urbano.</p></div>
+    <div class="card"><span class="ico"></span><h3>Reproductor de animaciones</h3><p>Un script propio reproduce varios clips del modelo a la vez, sin necesidad de un Animator Controller.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Cómo se usa</h2>
+  <p class="sub">El recorrido de una sesión.</p>
+  <div class="flow">
+    <div class="step"><h3>Tutorial</h3><p>Una señal 3D de “Tutorial” enseña lo básico de la experiencia.</p></div>
+    <div class="step"><h3>Elegir accidente</h3><p>Seleccionar el escenario en el menú principal.</p></div>
+    <div class="step"><h3>Leer la ficha</h3><p>La tablet muestra la regla de tránsito con una ilustración.</p></div>
+    <div class="step"><h3>Reproducir</h3><p>Ver la animación en vista aérea o desde cada automóvil.</p></div>
+    <div class="step"><h3>Quiz</h3><p>Responder y ver si la respuesta fue correcta.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="split">
+    <img src="assets/tablet.jpg" alt="Tablet virtual">
+    <div>
+      <h2>Tablet virtual</h2>
+      <p class="sub" style="margin-bottom:1rem">La tablet es el centro de la experiencia. En ella se ve la ficha de cada accidente, por ejemplo “Cambio de Carril”:</p>
+      <ul>
+        <li>Ficha con la regla de tránsito ilustrada</li>
+        <li>Botón Reproducir animación</li>
+        <li>Vista aérea y vistas desde cada automóvil</li>
+        <li>Botón Regresar al menú</li>
+        <li>Videos por escenario y quiz final</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <h2>Galería</h2>
+  <p class="sub">Capturas renderizadas de la escena del proyecto.</p>
+  <div class="gal">
+    <figure><img src="assets/menu.jpg" alt=""><figcaption>Menú principal de accidentes</figcaption></figure>
+    <figure><img src="assets/cambio-carril.jpg" alt=""><figcaption>Ficha informativa: Cambio de Carril</figcaption></figure>
+    <figure><img src="assets/ciudad.jpg" alt=""><figcaption>Vista aérea de la ciudad</figcaption></figure>
+    <figure><img src="assets/cruce.jpg" alt=""><figcaption>Crucero con pasos peatonales</figcaption></figure>
+    <figure><img src="assets/peaton.jpg" alt=""><figcaption>Peatón en el escenario de atropello</figcaption></figure>
+    <figure><img src="assets/cc.jpg" alt=""><figcaption>Cambio de carril en vía de varios carriles</figcaption></figure>
+  </div>
+</section>
+
+<section id="tecnologia" class="alt">
+  <h2>Tecnología</h2>
+  <p class="sub">La escena se modeló y animó en SimLab Composer, se exportó a glTF y se importó a Unity 6 con glTFast, junto con el stack XR de Unity.</p>
+  <div class="tech">
+    <span><b>Unity</b> 6000.5</span>
+    <span><b>C#</b></span>
+    <span><b>URP</b> Universal Render Pipeline</span>
+    <span><b>XR Interaction Toolkit</b> 3.5</span>
+    <span><b>XR Hands</b></span>
+    <span><b>OpenXR</b></span>
+    <span><b>glTFast</b> 6.21</span>
+    <span><b>SimLab Composer</b> escena y animación</span>
+    <span><b>Mixamo</b> personajes</span>
+    <span><b>Input System</b></span>
+  </div>
+  <div class="arch">
+    <div class="card"><h3>Escena GLB</h3><p>Más de 1,700 nodos, 497 mallas, 247 materiales y 55 animaciones en un solo archivo.</p></div>
+    <div class="card"><h3>Animaciones</h3><p><code>ReproductorAnimaciones</code> usa la Playables API para reproducir clips en bucle o una sola vez, y mezclar varios a la vez.</p></div>
+    <div class="card"><h3>Vehículos</h3><p>Mazda, Porsche, Volkswagen, BMW 1M, Honda y Subaru Impreza, con ruedas animadas y cámaras propias.</p></div>
+    <div class="card"><h3>Interfaz 3D</h3><p>Menú Quálitas, tablet con pantalla, botones de vista, videos y quiz, todo dentro de la escena.</p></div>
+  </div>
+</section>
+
+<footer>
+  <img src="../assets/logo.png" alt="Quálitas"><br>
+  Accidentes Más Comunes VR · Educación vial en realidad virtual · Desarrollado en Unity por Jordan Gabriel<br>
+  <a href="https://github.com/Jordansom/accidentes_mas_comunes" target="_blank">github.com/Jordansom/accidentes_mas_comunes</a>
+</footer>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const S=[
+ {id:'cc',n:'Cambio de carril',img:'cc',a:'CC',pos:[77,6,0],tgt:[95.5,0,-4],d:'En vías de dos o más carriles del mismo sentido, el conductor debe mantenerse en un carril y cambiar con precaución, de carril en carril y usando las direccionales. Aquí se ve qué pasa cuando no se respeta.'},
+ {id:'vuelta',n:'Vuelta',img:'vuelta',a:'Vuelta',pos:[32,16,-29],tgt:[18,0,-51],d:'Choque al dar vuelta en una intersección sin ceder el paso ni calcular la trayectoria del otro vehículo.'},
+ {id:'senal',n:'Crucero con señalamientos',img:'senal',a:'Señalamiento',pos:[24,16,-7],tgt:[10,0,-29],d:'Accidente en un crucero regulado por señales de tránsito cuando un conductor no respeta el ALTO o la preferencia de paso.'},
+ {id:'semaforo',n:'Crucero con semáforo',img:'semaforo',a:'semaforo',pos:[31,32,14],tgt:[31,0,4],d:'Impacto en un crucero con semáforo provocado por pasarse la luz roja o arrancar sin precaución.'},
+ {id:'amplitud',n:'Amplitud',img:'amplitud',a:'Amplitud',pos:[69,16,-3],tgt:[55,0,-25],d:'Colisión por abrirse demasiado al girar e invadir el carril de otro vehículo.'},
+ {id:'derecha',n:'Vuelta a la derecha',img:'derecha',a:'V__derecha',pos:[-199,16,109],tgt:[-213,0,87],d:'Choque al girar a la derecha sin tomar el carril correcto ni revisar a los vehículos que circulan a un lado.'},
+ {id:'inco',n:'Incorporación',img:'inco',a:'Inco_nuevo',pos:[-56,16,-11],tgt:[-70,0,-33],d:'Accidente al incorporarse a una vía principal sin ceder el paso a los vehículos que ya circulan por ella.'},
+ {id:'alcance',n:'Alcance',img:'alcance',a:'N_Alcance',pos:[97,16,-3.6],tgt:[83,0,-25.6],d:'Choque por alcance: un vehículo impacta por detrás al de enfrente por no guardar la distancia de seguridad.'},
+ {id:'reversa',n:'Reversa',img:'reversa',a:'reversa',pos:[75,30,8],tgt:[75,0,-2],d:'Colisión al circular en reversa sin visibilidad suficiente o en un tramo no permitido.'},
+ {id:'contrario',n:'Sentido contrario',img:'contrario',a:'S_Contrario',pos:[-119,30,10],tgt:[-119,0,0],d:'Choque frontal provocado por circular en sentido contrario al permitido.'},
+ {id:'atropello',n:'Atropello',img:'atropello',a:'atropello',pos:[49,16,4],tgt:[35,0,-18],d:'Un vehículo atropella a un peatón que cruza la calle. Muestra la importancia de respetar los pasos peatonales.'}
+];
+const cards=document.getElementById('cards'),tabs=document.getElementById('tabs');
+S.forEach((s,i)=>{
+  const c=document.createElement('div');c.className='task';c.innerHTML=`<img src="assets/${s.img}.jpg" alt=""><div class="t"><b>${s.n}</b><small>${s.d.split('.')[0]}.</small></div>`;
+  c.onclick=()=>{document.getElementById('visor').scrollIntoView({behavior:'smooth'});pick(i);};cards.appendChild(c);
+  const b=document.createElement('button');b.textContent=s.n;b.disabled=true;b.onclick=()=>pick(i);tabs.appendChild(b);
+});
+let pending=null,G,mix,cam,ctl,ready=false;
+function pick(i){
+  const s=S[i];[...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.getElementById('desc').style.display='block';document.getElementById('dt').textContent=s.n;document.getElementById('dp').textContent=s.d;
+  if(!ready){pending=i;if(!started)start();return;}
+  mix.stopAllAction();const cl=G.animations.find(a=>a.name===s.a);if(cl)mix.clipAction(cl).reset().play();
+  cam.position.set(...s.pos);ctl.target.set(...s.tgt);ctl.update();
+}
+let started=false;
+function start(){
+  started=true;document.getElementById('load').style.display='none';const bar=document.getElementById('bar');bar.style.display='block';
+  const c=document.getElementById('c'),v=document.getElementById('viewer');
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true});r.outputColorSpace=THREE.SRGBColorSpace;r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene();sc.background=new THREE.Color(0x9fc3e0);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x555555,2.2));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(30,60,40);sc.add(dl);
+  cam=new THREE.PerspectiveCamera(55,1,0.05,5000);cam.position.set(60,120,120);
+  ctl=new OrbitControls(cam,c);ctl.target.set(40,0,0);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49;
+  const fit=()=>{const w=v.clientWidth,h=v.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};fit();addEventListener('resize',fit);
+  const clock=new THREE.Clock();
+  new GLTFLoader().load('assets/modelo.glb',g=>{
+    G=g;sc.add(g.scene);mix=new THREE.AnimationMixer(g.scene);ready=true;
+    document.getElementById('ov').style.display='none';document.getElementById('hint').style.display='block';
+    [...tabs.children].forEach(b=>b.disabled=false);
+    pick(pending??0);
+    r.setAnimationLoop(()=>{mix.update(clock.getDelta());ctl.update();r.render(sc,cam);});
+  },e=>{if(e.total)bar.firstChild.style.width=(100*e.loaded/e.total)+'%';},
+  ()=>{document.querySelector('#ov p').textContent='No se pudo cargar la escena 3D.';});
+}
+document.getElementById('load').onclick=start;
+</script>
+</body>
+</html>

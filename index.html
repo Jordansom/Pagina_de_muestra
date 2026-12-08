@@ -73,6 +73,63 @@ h2{font-size:2rem;margin-bottom:.6rem}
 footer{padding:3rem 6vw;text-align:center;color:var(--mut);border-top:1px solid #2a2533;font-size:.9rem}
 footer img{height:60px;margin-bottom:1rem;opacity:.8}
 .alt{background:#14111b}
+.tasks.fotos{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tasks.fotos img{height:auto;aspect-ratio:16/9}
+.cine iframe{width:100%;display:block;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.cine p{margin-top:.6rem;font-size:.9rem}
+.viewer{position:relative;width:100%;aspect-ratio:16/9;max-height:75vh;border-radius:16px;overflow:hidden;background:#000 url(assets/ciudad.jpg) center/cover}
+.viewer canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(15,13,20,.6);text-align:center;padding:1rem}
+.overlay p{color:var(--mut);max-width:460px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600;margin:0}
+.carga{width:280px;max-width:100%;height:8px;background:#2a2533;border-radius:4px;overflow:hidden;display:none}
+.carga i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--teal))}
+.hint{position:absolute;left:1rem;bottom:1rem;background:rgba(15,13,20,.75);padding:.4rem .8rem;border-radius:8px;font-size:.85rem;color:var(--mut);display:none}
+:root{--prev:#f2c200;--rest:#e0302f;--info:#1f6fd1}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.game{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid #2a2533;border-top:3px solid var(--teal)}
+.game h3{margin-bottom:.3rem}
+.game p{color:var(--mut);font-size:.95rem}
+.game .ex{margin-top:.8rem;font-size:.85rem;color:var(--teal);font-style:italic}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.grp{background:var(--card);border-radius:16px;padding:1.4rem;border-left:5px solid}
+.grp b{font-size:2rem;display:block}
+.grp p{color:var(--mut);font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.filters button,.opt{background:var(--card);color:var(--txt);border:1px solid #2a2533;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem}
+.filters button.on{background:var(--mag);border-color:var(--mag)}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+.sign{background:var(--card);border-radius:12px;padding:.8rem;text-align:center;cursor:pointer;border:1px solid #2a2533;border-bottom:3px solid;transition:.2s}
+.sign:hover{transform:translateY(-3px);border-color:var(--mag)}
+.sign img{width:100%;aspect-ratio:1;object-fit:contain}
+.sign span{display:block;font-size:.8rem;margin-top:.4rem;line-height:1.25}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:1rem}
+.modal .box{background:var(--card);border-radius:18px;padding:2rem;max-width:480px;text-align:center;border:1px solid var(--mag)}
+.modal img{width:180px;height:180px;object-fit:contain;margin-bottom:1rem}
+.modal p{color:var(--mut);margin:.6rem 0 1.2rem}
+.pill{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-size:.8rem;font-weight:600;color:#111}
+.play{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;background:var(--card);border-radius:18px;padding:2rem;border:1px solid #2a2533;transition:box-shadow .4s}
+.play.ok{box-shadow:0 0 0 3px #2ecc71}
+.play.bad{box-shadow:0 0 0 3px var(--rest)}
+.play .q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center}
+.play .q img{width:200px;height:200px;object-fit:contain}
+.play .q .dsc{color:var(--mut);max-width:420px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-content:center}
+.opt{padding:1rem;font-size:1rem;text-align:center;min-height:64px}
+.opt img{width:90px;height:90px;object-fit:contain}
+.opt:hover{border-color:var(--teal)}
+.opt.good{background:#1f6b3f;border-color:#2ecc71}
+.opt.wrong{background:#6b1f24;border-color:var(--rest)}
+.hud{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem}
+.hud b{color:var(--teal)}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center}
+.split ul{list-style:none;color:var(--mut)}
+.split li{padding:.35rem 0}
+.split li::before{content:"✔ ";color:var(--teal)}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.forms div{background:#0f0d14;border-radius:12px;padding:1rem;text-align:center;font-size:.85rem;color:var(--mut)}
+.forms img{width:70px;height:70px;object-fit:contain;display:block;margin:0 auto .5rem}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
 html{scroll-behavior:smooth}
 section{scroll-margin-top:70px}
 nav{gap:1rem;flex-wrap:wrap}
@@ -83,14 +140,14 @@ nav a.on{opacity:1;color:var(--gold)}
 .bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--mag),var(--teal),var(--gold))}
 .project[hidden]{display:none}
 .stat b{color:var(--gold)}
-.rv{opacity:0;translate:0 80px;transition:opacity .9s ease-out var(--d),translate .9s cubic-bezier(.2,.7,.2,1) var(--d),transform .2s,border-color .2s}
+.rv{opacity:0;translate:0 80px;transition:opacity .9s ease-out var(--d),translate .9s cubic-bezier(.2,.7,.2,1) var(--d),transform .2s,border-color .2s,box-shadow .4s}
 .rv.in{opacity:1;translate:0 0}
 .hero-c>*{animation:sube .8s both}
 .hero-c>:nth-child(2){animation-delay:.15s}
 .hero-c>:nth-child(3){animation-delay:.3s}
 .hero-c>:nth-child(n+4){animation-delay:.45s}
 @keyframes sube{from{opacity:0;translate:0 30px}}
-@media(max-width:800px){nav ul{width:100%;overflow-x:auto;white-space:nowrap}.player{grid-template-columns:1fr}}
+@media(max-width:800px){nav ul{width:100%;overflow-x:auto;white-space:nowrap}.player,.split,.play{grid-template-columns:1fr}.forms{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -113,7 +170,7 @@ nav a.on{opacity:1;color:var(--gold)}
     <span class="tag">Realidad Virtual · Capacitación</span>
     <h1>Checklist <span>VR</span><br>Inspección de Tractocamión</h1>
     <p>Simulador inmersivo para aprender a realizar la revisión pre-viaje de un tractocamión Kenworth T680 usando solo tus manos. Detecta fallas, repórtalas y obtén tu calificación.</p>
-    <a class="btn" href="#tutorial">Ver demo</a>
+    <a class="btn" href="#video">Ver demo</a>
   </div>
 </header>
 
@@ -129,7 +186,16 @@ nav a.on{opacity:1;color:var(--gold)}
   </div>
 </section>
 
-<section id="tareas" class="alt" data-nav="Revisiones">
+<section id="video" class="alt" data-nav="Video">
+  <h2>Vista rápida</h2>
+  <p class="sub">Un recorrido en video por la experiencia.</p>
+  <div class="cine">
+    <iframe src="https://www.youtube-nocookie.com/embed/VXDua5tQkIw" title="Checklist Kenworth T680 · Vista rápida" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <p><a href="https://youtu.be/VXDua5tQkIw" target="_blank" rel="noopener">Ver en YouTube</a></p>
+  </div>
+</section>
+
+<section id="tareas" data-nav="Revisiones">
   <h2>Puntos de revisión</h2>
   <p class="sub">Cada componente del camión es una tarea de la lista. Algunas se completan inspeccionando visualmente, otras requieren usar herramientas como el martillo, el manómetro o el espejo con mango.</p>
   <div class="tasks">
@@ -235,14 +301,331 @@ nav a.on{opacity:1;color:var(--gold)}
 </footer>
 </article>
 
-<article class="project" data-name="Próximo proyecto" hidden>
-<section id="p2-info" data-nav="Proyecto">
-  <h2>Próximo proyecto</h2>
-  <p class="sub">Descripción pendiente.</p>
+<article class="project" data-name="Accidentes Más Comunes" hidden>
+<header class="hero">
+  <img class="bg" src="assets/ciudad.jpg" alt="">
+  <div class="hero-c">
+    <span class="tag">Realidad Virtual · Educación Vial</span>
+    <h1>Accidentes <span>Más Comunes</span><br>en VR</h1>
+    <p>Una ciudad virtual donde puedes ver, desde distintos ángulos, cómo ocurren los accidentes de tránsito más frecuentes y qué maniobras los provocan, para aprender a evitarlos.</p>
+    <a class="btn" href="#a-video">Ver demo</a>
+    <a class="btn o" href="#a-visor">Ver en 3D</a>
+  </div>
+</header>
+
+<section id="a-proyecto" data-nav="Proyecto">
+  <h2>¿Qué es Accidentes Más Comunes?</h2>
+  <p class="sub">Es una experiencia de realidad virtual en Unity, hecha para Quálitas, que recrea en 3D los accidentes viales más frecuentes dentro de una ciudad. Desde un menú, el usuario elige un tipo de accidente y en una tablet virtual consulta la regla de tránsito que aplica. Después reproduce la animación del choque y la puede ver desde una vista aérea o desde el punto de vista de cada automóvil. Al final responde un quiz que le marca si su respuesta fue correcta o incorrecta.</p>
+  <div class="stats">
+    <div class="stat"><b>11</b>Escenarios de accidente</div>
+    <div class="stat"><b>55</b>Animaciones</div>
+    <div class="stat"><b>7+</b>Vehículos 3D</div>
+    <div class="stat"><b>2</b>Tipos de vista: aérea y automóvil</div>
+    <div class="stat"><b>1</b>Ciudad completa</div>
+  </div>
 </section>
+
+<section id="a-video" class="alt" data-nav="Video">
+  <h2>Vista rápida</h2>
+  <p class="sub">Un recorrido en video por la experiencia.</p>
+  <div class="cine">
+    <iframe src="https://www.youtube-nocookie.com/embed/9wYsO8bc5fo" title="Accidentes más comunes · Vista rápida" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <p><a href="https://youtu.be/9wYsO8bc5fo" target="_blank" rel="noopener">Ver en YouTube</a></p>
+  </div>
+</section>
+
+<section id="a-accidentes" data-nav="Accidentes">
+  <h2>Escenarios de accidente</h2>
+  <p class="sub">Cada escenario está en el menú principal y tiene su animación, sus flechas de dirección y su ficha explicativa.</p>
+  <div class="tasks fotos">
+    <div class="task"><img src="assets/cc.jpg" alt="" loading="lazy"><div class="t"><b>Cambio de carril</b><small>En vías de dos o más carriles del mismo sentido, el conductor debe mantenerse en un carril y cambiar con precaución, de carril en carril y usando las direccionales.</small></div></div>
+    <div class="task"><img src="assets/vuelta.jpg" alt="" loading="lazy"><div class="t"><b>Vuelta</b><small>Choque al dar vuelta en una intersección sin ceder el paso ni calcular la trayectoria del otro vehículo.</small></div></div>
+    <div class="task"><img src="assets/senal.jpg" alt="" loading="lazy"><div class="t"><b>Crucero con señalamientos</b><small>Accidente en un crucero regulado por señales de tránsito cuando un conductor no respeta el ALTO o la preferencia de paso.</small></div></div>
+    <div class="task"><img src="assets/semaforo.jpg" alt="" loading="lazy"><div class="t"><b>Crucero con semáforo</b><small>Impacto en un crucero con semáforo provocado por pasarse la luz roja o arrancar sin precaución.</small></div></div>
+    <div class="task"><img src="assets/amplitud.jpg" alt="" loading="lazy"><div class="t"><b>Amplitud</b><small>Colisión por abrirse demasiado al girar e invadir el carril de otro vehículo.</small></div></div>
+    <div class="task"><img src="assets/derecha.jpg" alt="" loading="lazy"><div class="t"><b>Vuelta a la derecha</b><small>Choque al girar a la derecha sin tomar el carril correcto ni revisar a los vehículos que circulan a un lado.</small></div></div>
+    <div class="task"><img src="assets/inco.jpg" alt="" loading="lazy"><div class="t"><b>Incorporación</b><small>Accidente al incorporarse a una vía principal sin ceder el paso a los vehículos que ya circulan por ella.</small></div></div>
+    <div class="task"><img src="assets/alcance.jpg" alt="" loading="lazy"><div class="t"><b>Alcance</b><small>Un vehículo impacta por detrás al de enfrente por no guardar la distancia de seguridad.</small></div></div>
+    <div class="task"><img src="assets/reversa.jpg" alt="" loading="lazy"><div class="t"><b>Reversa</b><small>Colisión al circular en reversa sin visibilidad suficiente o en un tramo no permitido.</small></div></div>
+    <div class="task"><img src="assets/contrario.jpg" alt="" loading="lazy"><div class="t"><b>Sentido contrario</b><small>Choque frontal provocado por circular en sentido contrario al permitido.</small></div></div>
+    <div class="task"><img src="assets/atropello.jpg" alt="" loading="lazy"><div class="t"><b>Atropello</b><small>Un vehículo atropella a un peatón que cruza la calle. Muestra la importancia de respetar los pasos peatonales.</small></div></div>
+  </div>
+</section>
+
+<section id="a-visor" class="alt" data-nav="Modelo 3D">
+  <h2>Modelo 3D de la ciudad</h2>
+  <p class="sub">La ciudad y los vehículos del proyecto. Usa el mouse o el dedo para girar, acercar y mover la cámara.</p>
+  <div class="viewer">
+    <canvas></canvas>
+    <div class="overlay">
+      <p>El modelo pesa unos 80 MB. Al cargarlo podrás recorrer la ciudad.</p>
+      <button class="btn">Cargar modelo 3D</button>
+      <div class="carga"><i></i></div>
+    </div>
+    <div class="hint">Arrastra para girar · Rueda para acercar · Clic derecho para mover</div>
+  </div>
+</section>
+
+<section id="a-funciones" data-nav="Funciones">
+  <h2>Funciones principales</h2>
+  <p class="sub">La experiencia está pensada para aprender viendo: el usuario observa cada accidente desde varios ángulos y luego pone a prueba lo que aprendió.</p>
+  <div class="grid">
+    <div class="card"><span class="ico"></span><h3>Menú de accidentes</h3><p>Un panel con la marca Quálitas, dentro de la ciudad, para elegir cualquiera de los 11 escenarios.</p></div>
+    <div class="card"><span class="ico"></span><h3>Tablet con fichas</h3><p>Cada accidente tiene una ficha ilustrada con la regla de tránsito que aplica, y botones para reproducir, regresar o cambiar de vista.</p></div>
+    <div class="card"><span class="ico"></span><h3>Vista aérea</h3><p>Muestra el accidente desde arriba para entender la trayectoria completa de cada vehículo.</p></div>
+    <div class="card"><span class="ico"></span><h3>Vista desde el automóvil</h3><p>Pone al usuario en el lugar de cada conductor para ver el accidente desde su perspectiva.</p></div>
+    <div class="card"><span class="ico"></span><h3>Flechas de dirección</h3><p>Flechas de colores en el piso que marcan hacia dónde va cada vehículo antes del impacto.</p></div>
+    <div class="card"><span class="ico"></span><h3>Quiz de comprensión</h3><p>Preguntas después de cada video, con animación de respuesta correcta o incorrecta.</p></div>
+    <div class="card"><span class="ico"></span><h3>Peatones animados</h3><p>Personajes que caminan, cruzan y reaccionan, por ejemplo en el escenario de atropello.</p></div>
+    <div class="card"><span class="ico"></span><h3>Ciudad realista</h3><p>Calles, cruceros, semáforos, señales, edificios y autos de fondo que dan contexto urbano.</p></div>
+    <div class="card"><span class="ico"></span><h3>Reproductor de animaciones</h3><p>Un script propio reproduce varios clips del modelo a la vez, sin necesidad de un Animator Controller.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Cómo se usa</h2>
+  <p class="sub">El recorrido de una sesión.</p>
+  <div class="flow">
+    <div class="step"><h3>Tutorial</h3><p>Una señal 3D de “Tutorial” enseña lo básico de la experiencia.</p></div>
+    <div class="step"><h3>Elegir accidente</h3><p>Seleccionar el escenario en el menú principal.</p></div>
+    <div class="step"><h3>Leer la ficha</h3><p>La tablet muestra la regla de tránsito con una ilustración.</p></div>
+    <div class="step"><h3>Reproducir</h3><p>Ver la animación en vista aérea o desde cada automóvil.</p></div>
+    <div class="step"><h3>Quiz</h3><p>Responder y ver si la respuesta fue correcta.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Tablet virtual</h2>
+  <p class="sub">La tablet es el centro de la experiencia. En ella se ve la ficha de cada accidente, por ejemplo “Cambio de Carril”.</p>
+  <div class="score">
+    <img src="assets/tablet.jpg" alt="Tablet virtual" loading="lazy">
+    <ul>
+      <li>Ficha con la regla de tránsito ilustrada</li>
+      <li>Botón Reproducir animación</li>
+      <li>Vista aérea y vistas desde cada automóvil</li>
+      <li>Botón Regresar al menú</li>
+      <li>Videos por escenario y quiz final</li>
+    </ul>
+  </div>
+</section>
+
+<section id="a-galeria" class="alt" data-nav="Galería">
+  <h2>Galería</h2>
+  <p class="sub">Capturas renderizadas de la escena del proyecto.</p>
+  <div class="gal">
+    <figure><img src="assets/menu.jpg" alt="" loading="lazy"><figcaption>Menú principal de accidentes</figcaption></figure>
+    <figure><img src="assets/cambio-carril.jpg" alt="" loading="lazy"><figcaption>Ficha informativa: Cambio de Carril</figcaption></figure>
+    <figure><img src="assets/ciudad.jpg" alt="" loading="lazy"><figcaption>Vista aérea de la ciudad</figcaption></figure>
+    <figure><img src="assets/cruce.jpg" alt="" loading="lazy"><figcaption>Crucero con pasos peatonales</figcaption></figure>
+    <figure><img src="assets/peaton.jpg" alt="" loading="lazy"><figcaption>Peatón en el escenario de atropello</figcaption></figure>
+    <figure><img src="assets/cc.jpg" alt="" loading="lazy"><figcaption>Cambio de carril en vía de varios carriles</figcaption></figure>
+  </div>
+</section>
+
+<section id="a-tecnologia" data-nav="Tecnología">
+  <h2>Tecnología</h2>
+  <p class="sub">La escena se modeló y animó en SimLab Composer, se exportó a glTF y se importó a Unity 6 con glTFast, junto con el stack XR de Unity.</p>
+  <div class="tech">
+    <span><b>Unity</b> 6000.5</span>
+    <span><b>C#</b></span>
+    <span><b>URP</b> Universal Render Pipeline</span>
+    <span><b>XR Interaction Toolkit</b> 3.5</span>
+    <span><b>XR Hands</b></span>
+    <span><b>OpenXR</b></span>
+    <span><b>glTFast</b> 6.21</span>
+    <span><b>SimLab Composer</b> escena y animación</span>
+    <span><b>Mixamo</b> personajes</span>
+    <span><b>Input System</b></span>
+  </div>
+  <div class="arch">
+    <div class="card"><h3>Escena GLB</h3><p>Más de 1,700 nodos, 497 mallas, 247 materiales y 55 animaciones en un solo archivo.</p></div>
+    <div class="card"><h3>Animaciones</h3><p><code>ReproductorAnimaciones</code> usa la Playables API para reproducir clips en bucle o una sola vez, y mezclar varios a la vez.</p></div>
+    <div class="card"><h3>Vehículos</h3><p>Mazda, Porsche, Volkswagen, BMW 1M, Honda y Subaru Impreza, con ruedas animadas y cámaras propias.</p></div>
+    <div class="card"><h3>Interfaz 3D</h3><p>Menú Quálitas, tablet con pantalla, botones de vista, videos y quiz, todo dentro de la escena.</p></div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="Quálitas"><br>
+  Accidentes Más Comunes VR · Educación vial en realidad virtual · Desarrollado en Unity <br>
+</footer>
+</article>
+
+<article class="project" data-name="Señalamientos" hidden>
+<header class="hero">
+  <img class="bg" src="senalamientos/assets/ciudad2.jpg" alt="">
+  <div class="hero-c">
+    <span class="tag">Realidad Virtual · Qualigames</span>
+    <h1>Señalamientos <span>de Tránsito</span> en VR</h1>
+    <p>Un juego de realidad virtual para aprender las señales de tránsito con minijuegos rápidos: quiz, señales que rebotan, formas y colores, y memorama.</p>
+    <a class="btn" href="#s-video">Ver demo</a>
+    <a class="btn o" href="#s-jugar">Probar un minijuego</a>
+  </div>
+</header>
+
+<section id="s-proyecto" data-nav="Proyecto">
+  <h2>¿Qué es Señalamientos?</h2>
+  <p class="sub"><b>Qualigames: Señalamientos de Tránsito</b> es un juego de realidad virtual en Unity, hecho para Quálitas. El jugador está dentro de una ciudad virtual, rodeado por un domo de colores, y resuelve una serie de minijuegos al azar sobre señales preventivas, restrictivas e informativas. Puede jugar en tiempo libre o contra reloj. Al terminar, ve sus aciertos y su tiempo, y repasa cada error con la imagen y la descripción de la señal.</p>
+  <div class="stats">
+    <div class="stat"><b>87</b>Señales de tránsito</div>
+    <div class="stat"><b>4</b>Minijuegos</div>
+    <div class="stat"><b>2</b>Modos de juego</div>
+    <div class="stat"><b>3</b>Grupos de señales</div>
+    <div class="stat"><b>3:50</b>Minutos en contrarreloj</div>
+  </div>
+</section>
+
+<section id="s-video" class="alt" data-nav="Video">
+  <h2>Vista rápida</h2>
+  <p class="sub">Un recorrido en video por la experiencia.</p>
+  <div class="cine">
+    <iframe src="https://www.youtube-nocookie.com/embed/wKr1EtdiU_Y" title="Señalamientos · Vista rápida" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <p><a href="https://youtu.be/wKr1EtdiU_Y" target="_blank" rel="noopener">Ver en YouTube</a></p>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Los 3 grupos de señales</h2>
+  <p class="sub">Cada señal del juego tiene nombre, descripción, imagen y grupo. El domo que rodea al jugador cambia al color del grupo que se está practicando.</p>
+  <div class="groups">
+    <div class="grp" style="border-color:var(--prev)"><b style="color:var(--prev)">35</b><h3>Preventivas</h3><p>Avisan de un peligro más adelante: curvas, cruces, zonas escolares, derrumbes o ganado.</p></div>
+    <div class="grp" style="border-color:var(--rest)"><b style="color:var(--rest)">24</b><h3>Restrictivas</h3><p>Indican prohibiciones u obligaciones: alto, ceda el paso, velocidad máxima o no estacionarse.</p></div>
+    <div class="grp" style="border-color:var(--info)"><b style="color:var(--info)">28</b><h3>Informativas</h3><p>Muestran servicios y lugares: restaurantes, taller mecánico, baños o zonas arqueológicas.</p></div>
+  </div>
+</section>
+
+<section id="s-minijuegos" data-nav="Minijuegos">
+  <h2>Minijuegos</h2>
+  <p class="sub">El juego elige los minijuegos al azar y evita repetir el mismo varias veces seguidas. Cada acierto suma puntos, y cada error se guarda para repasarlo al final.</p>
+  <div class="games">
+    <div class="game"><span class="ico"></span><h3>Quiz</h3><p>Tiene dos variantes: ver una señal y elegir su nombre entre 4 opciones, o leer una descripción y elegir la imagen correcta.</p><div class="ex">“¿Qué señal es esta?”</div></div>
+    <div class="game"><span class="ico"></span><h3>Señales rebotantes</h3><p>10 señales rebotan por la pantalla y el jugador debe tocar solo las del grupo que se le pide.</p><div class="ex">“¡Clickea todas las Preventivas!”</div></div>
+    <div class="game"><span class="ico"></span><h3>Forma y color</h3><p>A partir de la descripción de una señal, el jugador arma su forma (rombo, triángulo, cuadrado u octágono) y su color.</p><div class="ex">“Selecciona la FORMA… ahora el COLOR”</div></div>
+    <div class="game"><span class="ico"></span><h3>Memorama</h3><p>Primero se muestran las cartas y luego se voltean. El jugador debe encontrar las parejas de un grupo antes de que se acabe el tiempo.</p><div class="ex">“Encuentra las 2 parejas de Informativa”</div></div>
+  </div>
+</section>
+
+<section id="s-jugar" class="alt" data-nav="Pruébalo">
+  <h2>Pruébalo aquí</h2>
+  <p class="sub">Una versión web del quiz del juego, con las mismas 87 señales, nombres y descripciones del proyecto. Las preguntas cambian entre “imagen → nombre” y “descripción → imagen”.</p>
+  <div class="hud"><span id="s-hType">Quiz</span><span>Aciertos: <b id="s-hOk">0</b> · Errores: <b id="s-hBad">0</b></span></div>
+  <div class="play" id="s-play">
+    <div class="q" id="s-q"></div>
+    <div class="opts" id="s-opts"></div>
+  </div>
+</section>
+
+<section id="s-senales" data-nav="Señales">
+  <h2>Catálogo de señales</h2>
+  <p class="sub">Todas las señales incluidas en el juego. Toca una para ver su descripción.</p>
+  <div class="filters" id="s-filters"></div>
+  <div class="signs" id="s-signs"></div>
+</section>
+
+<section class="alt">
+  <div class="split">
+    <div>
+      <h2>Forma y color</h2>
+      <p class="sub" style="margin-bottom:1rem">En este minijuego, el jugador relaciona cada combinación de forma y color con su grupo de señal:</p>
+      <ul>
+        <li>Rombo amarillo: preventiva</li>
+        <li>Triángulo invertido rojo: restrictiva</li>
+        <li>Octágono rojo: restrictiva</li>
+        <li>Cuadrado azul: informativa</li>
+      </ul>
+    </div>
+    <div class="forms">
+      <div><img src="senalamientos/assets/forma_rombo.png" alt="">Rombo</div>
+      <div><img src="senalamientos/assets/forma_invertido.png" alt="">Triángulo</div>
+      <div><img src="senalamientos/assets/forma_octagono.png" alt="">Octágono</div>
+      <div><img src="senalamientos/assets/forma_cuadrado.png" alt="">Cuadrado</div>
+    </div>
+  </div>
+</section>
+
+<section id="s-funciones" data-nav="Funciones">
+  <h2>Funciones principales</h2>
+  <p class="sub">Todo ocurre dentro de la experiencia VR, en paneles flotantes frente al jugador.</p>
+  <div class="grid">
+    <div class="card"><span class="ico"></span><h3>Tiempo libre y contrarreloj</h3><p>Puedes jugar sin límite de tiempo o contra reloj, con un aro cian que se va vaciando.</p></div>
+    <div class="card"><span class="ico"></span><h3>Domo reactivo</h3><p>Un domo rodea al jugador y toma el color del grupo de señales: amarillo, rojo o azul. Fuera de las actividades cambia de color como una lámpara de lava.</p></div>
+    <div class="card"><span class="ico"></span><h3>Figuras flotantes 3D</h3><p>Figuras que flotan y giran alrededor del jugador, y se pintan de verde si aciertas o de rojo si fallas.</p></div>
+    <div class="card"><span class="ico"></span><h3>Sonidos de respuesta</h3><p>Un sonido distinto para cada respuesta correcta o incorrecta.</p></div>
+    <div class="card"><span class="ico"></span><h3>Resultados con repaso</h3><p>Aciertos, tiempo total y un repaso de cada error, con la imagen, la descripción y la respuesta que diste.</p></div>
+    <div class="card"><span class="ico"></span><h3>Transiciones suaves</h3><p>El logo de Quálitas aparece al iniciar y los paneles entran y salen con fundidos.</p></div>
+    <div class="card"><span class="ico"></span><h3>Controles VR</h3><p>Manos animadas, teletransporte, giro suave o por pasos, y punteros para tocar los paneles.</p></div>
+    <div class="card"><span class="ico"></span><h3>Ciudad virtual</h3><p>Calles, conos, barricadas, postes de luz, árboles y edificios alrededor del jugador.</p></div>
+    <div class="card"><span class="ico"></span><h3>Señales configurables</h3><p>Cada señal es un ScriptableObject, así que agregar una nueva no requiere programar.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Cómo se juega</h2>
+  <p class="sub">El recorrido de una partida.</p>
+  <div class="flow">
+    <div class="step"><h3>Portada</h3><p>Pantalla de inicio de Qualigames con el logo de Quálitas.</p></div>
+    <div class="step"><h3>Elegir modo</h3><p>Tiempo libre o contrarreloj.</p></div>
+    <div class="step"><h3>Minijuegos</h3><p>Una serie de actividades al azar con su contador de aciertos.</p></div>
+    <div class="step"><h3>Fin del juego</h3><p>Aparece el panel de “Fin del juego” con un botón para ver los resultados.</p></div>
+    <div class="step"><h3>Resultados</h3><p>Aciertos, tiempo y repaso de errores. Desde ahí se regresa al menú.</p></div>
+  </div>
+</section>
+
+<section id="s-galeria" data-nav="Galería">
+  <h2>Galería</h2>
+  <p class="sub">Capturas dentro del juego y renders del escenario 3D del proyecto.</p>
+  <div class="gal">
+    <figure><img src="asset_accidentes/imagen%20(2).png" alt="" loading="lazy"><figcaption>Menú de modos: tiempo libre o contrarreloj</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(3).png" alt="" loading="lazy"><figcaption>Memorama: cartas visibles</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(4).png" alt="" loading="lazy"><figcaption>Memorama: cartas volteadas</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(5).png" alt="" loading="lazy"><figcaption>Señales rebotantes</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(6).png" alt="" loading="lazy"><figcaption>Quiz: elegir la señal según su descripción</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(7).png" alt="" loading="lazy"><figcaption>Forma y color</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(8).png" alt="" loading="lazy"><figcaption>Fin del juego</figcaption></figure>
+    <figure><img src="asset_accidentes/imagen%20(9).png" alt="" loading="lazy"><figcaption>Resultados de la partida</figcaption></figure>
+    <figure><img src="senalamientos/assets/portada.jpg" alt="" loading="lazy"><figcaption>Portada: Qualigames · Señalamientos de Tránsito</figcaption></figure>
+    <figure><img src="senalamientos/assets/fin.jpg" alt="" loading="lazy"><figcaption>Pantalla de fin del juego</figcaption></figure>
+    <figure><img src="senalamientos/assets/ciudad.jpg" alt="" loading="lazy"><figcaption>Vista aérea de la ciudad</figcaption></figure>
+    <figure><img src="senalamientos/assets/plano.jpg" alt="" loading="lazy"><figcaption>Vista superior del escenario</figcaption></figure>
+    <figure><img src="senalamientos/assets/vista-plaza.jpg" alt="" loading="lazy"><figcaption>Plaza con conos y barricadas</figcaption></figure>
+    <figure><img src="senalamientos/assets/vista-calle.jpg" alt="" loading="lazy"><figcaption>Calles y edificios del entorno</figcaption></figure>
+  </div>
+</section>
+
+<section id="s-tecnologia" class="alt" data-nav="Tecnología">
+  <h2>Tecnología</h2>
+  <p class="sub">Hecho en Unity 6 con el stack XR de Unity. El escenario 3D se armó en Blender y se importó con glTFast.</p>
+  <div class="tech">
+    <span><b>Unity</b> 6000.5</span>
+    <span><b>C#</b></span>
+    <span><b>URP</b> Universal Render Pipeline</span>
+    <span><b>XR Interaction Toolkit</b> 3.5</span>
+    <span><b>XR Hands</b></span>
+    <span><b>OpenXR</b> + Meta</span>
+    <span><b>Oculus XR</b></span>
+    <span><b>glTFast</b></span>
+    <span><b>TextMesh Pro</b></span>
+    <span><b>Input System</b></span>
+  </div>
+  <div class="arch">
+    <div class="card"><h3>GameManager</h3><p>Controla la partida, el modo, el reloj, los aciertos y la rotación aleatoria de minijuegos.</p></div>
+    <div class="card"><h3>IMiniGame</h3><p>La interfaz común (<code>Iniciar</code>, <code>Terminar</code>, <code>GetPanel</code>) que implementan los 4 minijuegos.</p></div>
+    <div class="card"><h3>SignalData</h3><p>Un ScriptableObject por señal, con nombre, descripción, grupo e ícono.</p></div>
+    <div class="card"><h3>DomoVisualFeedback</h3><p>Cambia el color del domo y las figuras flotantes según el grupo y el resultado.</p></div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="Quálitas"><br>
+  Qualigames · Señalamientos de Tránsito VR · Desarrollado en Unity <br>
+</footer>
 </article>
 </main>
 
+<div class="modal" id="modal"><div class="box"><img id="mImg" alt=""><h3 id="mN"></h3><span class="pill" id="mG"></span><p id="mD"></p><button class="btn" id="mClose">Cerrar</button></div></div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script src="senalamientos/assets/senales.js"></script>
 <script>
 const tutorials={checklist:[
  ["Tus manos y cómo moverte","video_1.mp4","Bienvenido. Antes de comenzar, revisa que tengas espacio libre a tu alrededor. En este recorrido no usas controles: usas tus propias manos. Muéstralas frente al visor y espera a verlas en la escena. Para moverte alrededor del tractocamión, simplemente camina."],
@@ -285,6 +668,43 @@ $$('.tutorial').forEach(t=>{
   show(0);verVideo.observe(v);
 });
 
+// Señalamientos: catálogo y quiz
+{
+const D=window.SENALES,COL={Preventiva:'var(--prev)',Restrictiva:'var(--rest)',Informativa:'var(--info)'};
+const img=s=>`senalamientos/assets/senales/${s.id}.png`;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+// catálogo
+const F=['Todas','Preventiva','Restrictiva','Informativa'],fil=document.getElementById('s-filters'),grid=document.getElementById('s-signs');
+function render(g){grid.innerHTML='';D.filter(s=>g==='Todas'||s.g===g).forEach(s=>{const e=document.createElement('div');e.className='sign';e.style.borderBottomColor=COL[s.g];e.innerHTML=`<img loading="lazy" src="${img(s)}" alt=""><span>${s.n}</span>`;e.onclick=()=>openM(s);grid.appendChild(e);});[...fil.children].forEach(b=>b.classList.toggle('on',b.textContent.startsWith(g)));}
+F.forEach(g=>{const b=document.createElement('button');const n=g==='Todas'?D.length:D.filter(s=>s.g===g).length;b.textContent=`${g==='Todas'?g:g+'s'} (${n})`;b.onclick=()=>render(g);fil.appendChild(b);});
+render('Todas');
+const M=document.getElementById('modal');
+function openM(s){mImg.src=img(s);mN.textContent=s.n;mG.textContent=s.g;mG.style.background=COL[s.g];mD.textContent=s.d;M.style.display='flex';}
+mClose.onclick=()=>M.style.display='none';M.onclick=e=>{if(e.target===M)M.style.display='none';};
+
+// quiz
+let ok=0,bad=0,bag=[],locked=false;
+const play=document.getElementById('s-play'),q=document.getElementById('s-q'),opts=document.getElementById('s-opts');
+function next(){
+  locked=false;play.classList.remove('ok','bad');
+  if(!bag.length)bag=shuffle(['img','desc']);const t=bag.pop();
+  const Q=D.filter(s=>s.id!=='Signal_Baños'); // falta su imagen
+  const c=Q[Math.floor(Math.random()*Q.length)];
+  const o=shuffle([c,...shuffle(Q.filter(s=>s.id!==c.id&&s.n!==c.n)).slice(0,3)]);
+  opts.innerHTML='';
+  if(t==='img'){document.getElementById('s-hType').textContent='Quiz · ¿Qué señal es esta?';q.innerHTML=`<img src="${img(c)}" alt=""><span class="pill" style="background:${COL[c.g]}">${c.g}</span>`;}
+  else{document.getElementById('s-hType').textContent='Quiz · ¿Qué señal corresponde a la descripción?';q.innerHTML=`<p class="dsc">“${c.d}”</p>`;}
+  o.forEach(s=>{const b=document.createElement('button');b.className='opt';b.innerHTML=t==='img'?s.n:`<img src="${img(s)}" alt="">`;
+    b.onclick=()=>{if(locked)return;locked=true;const r=s.id===c.id;r?ok++:bad++;document.getElementById('s-hOk').textContent=ok;document.getElementById('s-hBad').textContent=bad;
+      b.classList.add(r?'good':'wrong');play.classList.add(r?'ok':'bad');
+      [...opts.children].forEach((x,i)=>{if(o[i].id===c.id)x.classList.add('good');});
+      setTimeout(next,r?900:1800);};
+    opts.appendChild(b);});
+}
+next();
+}
+
 // Animaciones al hacer scroll
 const contar=b=>{const n=+(b.dataset.n??=b.textContent);if(!n)return;let t0;const paso=t=>{t0??=t;const k=Math.min((t-t0)/1000,1);b.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(paso);};requestAnimationFrame(paso);};
 const aparecer=new IntersectionObserver(es=>es.forEach(e=>{
@@ -294,7 +714,7 @@ const aparecer=new IntersectionObserver(es=>es.forEach(e=>{
     el.classList.add('in');
   }else if(e.boundingClientRect.top>innerHeight/2)el.classList.remove('in'); // sale por abajo: se oculta
 }),{rootMargin:'0px 0px -100px 0px'});
-$$('.project h2,.sub,.stat,.task,.card,.step,figure,.tech span,.tutorial,.score').forEach(el=>{
+$$('.project h2,.sub,.stat,.task,.card,.step,figure,.tech span,.tutorial,.score,.cine,.viewer,.game,.grp,.play,.forms').forEach(el=>{
   el.style.setProperty('--d',([...el.parentElement.children].indexOf(el)%5)*.1+'s');
   el.classList.add('rv');aparecer.observe(el);
 });
@@ -305,7 +725,7 @@ let actual;
 function alBajar(){
   const max=document.documentElement.scrollHeight-innerHeight;
   bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
-  const v=actual.querySelector('.hero video');
+  const v=actual.querySelector('.hero video,.hero .bg');
   if(v&&!quieto)v.style.translate=`0 ${scrollY*.3}px`;
   const s=$$('section[data-nav]',actual).filter(s=>s.getBoundingClientRect().top<innerHeight/2).pop();
   $$('a',menu).forEach(a=>a.classList.toggle('on',!!s&&a.hash==='#'+s.id));
@@ -313,6 +733,7 @@ function alBajar(){
 function abrir(i){
   actual=proyectos[i];
   proyectos.forEach(p=>{p.hidden=p!==actual;$$('video',p).forEach(v=>p.hidden?v.pause():v.autoplay&&v.play().catch(()=>{}));});
+  proyectos.filter(p=>p.hidden).forEach(p=>$$('iframe',p).forEach(f=>f.src=f.src));
   $$('button',ptabs).forEach((b,j)=>b.classList.toggle('on',i===j));
   menu.innerHTML=$$('section[data-nav]',actual).map(s=>`<li><a href="#${s.id}">${s.dataset.nav}</a></li>`).join('');
   scrollTo({top:0,behavior:'instant'});alBajar();
@@ -320,6 +741,33 @@ function abrir(i){
 proyectos.forEach((p,i)=>boton(p.dataset.name,ptabs,()=>abrir(i)));
 addEventListener('scroll',alBajar,{passive:true});
 abrir(0);
+
+// Modelo 3D: Three.js se carga solo al pedirlo
+$$('.viewer').forEach(caja=>{
+  const lienzo=caja.querySelector('canvas'),capa=caja.querySelector('.overlay'),aviso=capa.querySelector('p'),btn=capa.querySelector('button'),carga=caja.querySelector('.carga');
+  btn.onclick=async()=>{
+    btn.style.display='none';carga.style.display='block';
+    const fallo=()=>{carga.style.display='none';aviso.textContent=location.protocol==='file:'?'Para ver el modelo, abre la página desde un servidor local (por ejemplo, Live Server).':'No se pudo cargar el modelo 3D.';};
+    try{
+      const THREE=await import('three');
+      const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+      const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+      const r=new THREE.WebGLRenderer({canvas:lienzo,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+      const escena=new THREE.Scene();escena.background=new THREE.Color(0x9fc3e0);
+      const sol=new THREE.DirectionalLight(0xffffff,2.2);sol.position.set(30,60,40);
+      escena.add(new THREE.HemisphereLight(0xffffff,0x555555,2.2),sol);
+      const cam=new THREE.PerspectiveCamera(55,1,.05,5000);cam.position.set(60,120,120);
+      const ctl=new OrbitControls(cam,lienzo);ctl.target.set(40,0,0);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;
+      new ResizeObserver(()=>{const w=caja.clientWidth,h=caja.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}).observe(caja);
+      new GLTFLoader().load('assets/modelo.glb',g=>{
+        escena.add(g.scene);capa.style.display='none';caja.querySelector('.hint').style.display='block';
+        const dibujar=()=>{ctl.update();r.render(escena,cam);};
+        // Solo dibuja mientras el visor está en pantalla
+        new IntersectionObserver(es=>r.setAnimationLoop(es.at(-1).isIntersecting?dibujar:null)).observe(caja);
+      },e=>{if(e.total)carga.firstElementChild.style.width=(100*e.loaded/e.total)+'%';},fallo);
+    }catch(err){console.error(err);fallo();}
+  };
+});
 </script>
 </body>
 </html>

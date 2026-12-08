@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qualigames · Señalamientos de Tránsito VR</title>
+<style>
+:root{--mag:#941B80;--mag2:#c13aa8;--teal:#1ba3a8;--bg:#0f0d14;--card:#1a1722;--txt:#ece9f1;--mut:#a9a3b5;--prev:#f2c200;--rest:#e0302f;--info:#1f6fd1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--teal)}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.8rem 6vw;background:rgba(15,13,20,.85);backdrop-filter:blur(8px);border-bottom:1px solid #2a2533}
+nav img{height:38px}
+nav ul{display:flex;gap:1.4rem;list-style:none}
+nav a{color:var(--txt);text-decoration:none;font-size:.95rem;opacity:.8}
+nav a:hover{opacity:1;color:var(--mag2)}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;padding:0 6vw;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,transparent 80%),linear-gradient(0deg,var(--bg),transparent 30%)}
+.hero-c{position:relative;z-index:2;max-width:640px}
+.tag{display:inline-block;background:var(--mag);padding:.25rem .8rem;border-radius:99px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin-bottom:1rem}
+h1 span{color:var(--mag2)}
+.hero p{font-size:1.15rem;color:var(--mut);margin-bottom:1.8rem}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:10px;background:var(--mag);color:#fff;text-decoration:none;font-weight:600;margin-right:.6rem;border:0;cursor:pointer;font-size:1rem}
+.btn.o{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+section{padding:5rem 6vw}
+h2{font-size:2rem;margin-bottom:.6rem}
+.sub{color:var(--mut);max-width:760px;margin-bottom:2.5rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+.stat{background:var(--card);border-radius:14px;padding:1.2rem;border-top:3px solid var(--mag)}
+.stat b{display:block;font-size:2rem;color:var(--mag2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid #2a2533;transition:.2s}
+.card:hover{border-color:var(--mag);transform:translateY(-3px)}
+.card h3{margin-bottom:.4rem;font-size:1.1rem}
+.card p{color:var(--mut);font-size:.95rem}
+.ico{display:block;width:36px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mag),var(--teal));margin-bottom:1rem}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.game{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid #2a2533;border-top:3px solid var(--teal)}
+.game h3{margin-bottom:.3rem}
+.game p{color:var(--mut);font-size:.95rem}
+.game .ex{margin-top:.8rem;font-size:.85rem;color:var(--teal);font-style:italic}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.grp{background:var(--card);border-radius:16px;padding:1.4rem;border-left:5px solid}
+.grp b{font-size:2rem;display:block}
+.grp p{color:var(--mut);font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.filters button,.opt{background:var(--card);color:var(--txt);border:1px solid #2a2533;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem}
+.filters button.on{background:var(--mag);border-color:var(--mag)}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+.sign{background:var(--card);border-radius:12px;padding:.8rem;text-align:center;cursor:pointer;border:1px solid #2a2533;border-bottom:3px solid;transition:.2s}
+.sign:hover{transform:translateY(-3px);border-color:var(--mag)}
+.sign img{width:100%;aspect-ratio:1;object-fit:contain}
+.sign span{display:block;font-size:.8rem;margin-top:.4rem;line-height:1.25}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:1rem}
+.modal .box{background:var(--card);border-radius:18px;padding:2rem;max-width:480px;text-align:center;border:1px solid var(--mag)}
+.modal img{width:180px;height:180px;object-fit:contain;margin-bottom:1rem}
+.modal p{color:var(--mut);margin:.6rem 0 1.2rem}
+.pill{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-size:.8rem;font-weight:600;color:#111}
+.play{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;background:var(--card);border-radius:18px;padding:2rem;border:1px solid #2a2533;transition:box-shadow .4s}
+.play.ok{box-shadow:0 0 0 3px #2ecc71}
+.play.bad{box-shadow:0 0 0 3px var(--rest)}
+.play .q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center}
+.play .q img{width:200px;height:200px;object-fit:contain}
+.play .q .dsc{color:var(--mut);max-width:420px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-content:center}
+.opt{padding:1rem;font-size:1rem;text-align:center;min-height:64px}
+.opt img{width:90px;height:90px;object-fit:contain}
+.opt:hover{border-color:var(--teal)}
+.opt.good{background:#1f6b3f;border-color:#2ecc71}
+.opt.wrong{background:#6b1f24;border-color:var(--rest)}
+.hud{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem}
+.hud b{color:var(--teal)}
+.flow{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.step{background:var(--card);border-radius:14px;padding:1.3rem;position:relative;padding-top:3rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:1rem;left:1.3rem;width:28px;height:28px;border-radius:50%;background:var(--mag);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.step h3{font-size:1rem;margin-bottom:.3rem}
+.step p{color:var(--mut);font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.gal figure{background:var(--card);border-radius:14px;overflow:hidden}
+.gal img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{padding:.7rem 1rem;font-size:.9rem;color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center}
+.split ul{list-style:none;color:var(--mut)}
+.split li{padding:.35rem 0}
+.split li::before{content:"✔ ";color:var(--teal)}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.forms div{background:#0f0d14;border-radius:12px;padding:1rem;text-align:center;font-size:.85rem;color:var(--mut)}
+.forms img{width:70px;height:70px;object-fit:contain;display:block;margin:0 auto .5rem}
+.tech{display:flex;flex-wrap:wrap;gap:.6rem}
+.tech span{background:var(--card);border:1px solid #2a2533;padding:.45rem .9rem;border-radius:99px;font-size:.9rem}
+.tech span b{color:var(--teal);font-weight:600}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}
+.arch .card code{color:var(--teal);font-size:.85rem}
+footer{padding:3rem 6vw;text-align:center;color:var(--mut);border-top:1px solid #2a2533;font-size:.9rem}
+footer img{height:60px;margin-bottom:1rem;opacity:.8}
+.alt{background:#14111b}
+@media(max-width:800px){nav ul{display:none}.split,.play{grid-template-columns:1fr}.forms{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="../assets/logo.png" alt="Quálitas">
+  <ul>
+    <li><a href="#proyecto">Proyecto</a></li>
+    <li><a href="#minijuegos">Minijuegos</a></li>
+    <li><a href="#jugar">Pruébalo</a></li>
+    <li><a href="#senales">Señales</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#tecnologia">Tecnología</a></li>
+    <li><a href="../">Checklist VR</a></li>
+    <li><a href="../accidentes/">Accidentes VR</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="assets/ciudad2.jpg" alt="">
+  <div class="hero-c">
+    <span class="tag">Realidad Virtual · Qualigames</span>
+    <h1>Señalamientos <span>de Tránsito</span> en VR</h1>
+    <p>Un juego de realidad virtual para aprender las señales de tránsito con minijuegos rápidos: quiz, señales que rebotan, formas y colores, y memorama.</p>
+    <a class="btn" href="#jugar">Probar un minijuego</a>
+    <a class="btn o" href="https://github.com/Jordansom/Senalamientos_unity" target="_blank">Repositorio</a>
+  </div>
+</header>
+
+<section id="proyecto">
+  <h2>¿Qué es Señalamientos?</h2>
+  <p class="sub"><b>Qualigames: Señalamientos de Tránsito</b> es un juego de realidad virtual en Unity, hecho para Quálitas. El jugador está dentro de una ciudad virtual, rodeado por un domo de colores, y resuelve una serie de minijuegos al azar sobre señales preventivas, restrictivas e informativas. Puede jugar en tiempo libre o contra reloj. Al terminar, ve sus aciertos y su tiempo, y repasa cada error con la imagen y la descripción de la señal.</p>
+  <div class="stats">
+    <div class="stat"><b>87</b>Señales de tránsito</div>
+    <div class="stat"><b>4</b>Minijuegos</div>
+    <div class="stat"><b>2</b>Modos de juego</div>
+    <div class="stat"><b>3</b>Grupos de señales</div>
+    <div class="stat"><b>3:50</b>Minutos en contrarreloj</div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Los 3 grupos de señales</h2>
+  <p class="sub">Cada señal del juego tiene nombre, descripción, imagen y grupo. El domo que rodea al jugador cambia al color del grupo que se está practicando.</p>
+  <div class="groups">
+    <div class="grp" style="border-color:var(--prev)"><b style="color:var(--prev)">35</b><h3>Preventivas</h3><p>Avisan de un peligro más adelante: curvas, cruces, zonas escolares, derrumbes o ganado.</p></div>
+    <div class="grp" style="border-color:var(--rest)"><b style="color:var(--rest)">24</b><h3>Restrictivas</h3><p>Indican prohibiciones u obligaciones: alto, ceda el paso, velocidad máxima o no estacionarse.</p></div>
+    <div class="grp" style="border-color:var(--info)"><b style="color:var(--info)">28</b><h3>Informativas</h3><p>Muestran servicios y lugares: restaurantes, taller mecánico, baños o zonas arqueológicas.</p></div>
+  </div>
+</section>
+
+<section id="minijuegos">
+  <h2>Minijuegos</h2>
+  <p class="sub">El juego elige los minijuegos al azar y evita repetir el mismo varias veces seguidas. Cada acierto suma puntos, y cada error se guarda para repasarlo al final.</p>
+  <div class="games">
+    <div class="game"><span class="ico"></span><h3>Quiz</h3><p>Tiene dos variantes: ver una señal y elegir su nombre entre 4 opciones, o leer una descripción y elegir la imagen correcta.</p><div class="ex">“¿Qué señal es esta?”</div></div>
+    <div class="game"><span class="ico"></span><h3>Señales rebotantes</h3><p>10 señales rebotan por la pantalla y el jugador debe tocar solo las del grupo que se le pide.</p><div class="ex">“¡Clickea todas las Preventivas!”</div></div>
+    <div class="game"><span class="ico"></span><h3>Forma y color</h3><p>A partir de la descripción de una señal, el jugador arma su forma (rombo, triángulo, cuadrado u octágono) y su color.</p><div class="ex">“Selecciona la FORMA… ahora el COLOR”</div></div>
+    <div class="game"><span class="ico"></span><h3>Memorama</h3><p>Primero se muestran las cartas y luego se voltean. El jugador debe encontrar las parejas de un grupo antes de que se acabe el tiempo.</p><div class="ex">“Encuentra las 2 parejas de Informativa”</div></div>
+  </div>
+</section>
+
+<section id="jugar" class="alt">
+  <h2>Pruébalo aquí</h2>
+  <p class="sub">Una versión web del quiz del juego, con las mismas 87 señales, nombres y descripciones del proyecto. Las preguntas cambian entre “imagen → nombre” y “descripción → imagen”.</p>
+  <div class="hud"><span id="hType">Quiz</span><span>Aciertos: <b id="hOk">0</b> · Errores: <b id="hBad">0</b></span></div>
+  <div class="play" id="play">
+    <div class="q" id="q"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<section id="senales">
+  <h2>Catálogo de señales</h2>
+  <p class="sub">Todas las señales incluidas en el juego. Toca una para ver su descripción.</p>
+  <div class="filters" id="filters"></div>
+  <div class="signs" id="signs"></div>
+</section>
+
+<div class="modal" id="modal"><div class="box"><img id="mImg" alt=""><h3 id="mN"></h3><span class="pill" id="mG"></span><p id="mD"></p><button class="btn" id="mClose">Cerrar</button></div></div>
+
+<section class="alt">
+  <div class="split">
+    <div>
+      <h2>Forma y color</h2>
+      <p class="sub" style="margin-bottom:1rem">En este minijuego, el jugador relaciona cada combinación de forma y color con su grupo de señal:</p>
+      <ul>
+        <li>Rombo amarillo: preventiva</li>
+        <li>Triángulo invertido rojo: restrictiva</li>
+        <li>Octágono rojo: restrictiva</li>
+        <li>Cuadrado azul: informativa</li>
+      </ul>
+    </div>
+    <div class="forms">
+      <div><img src="assets/forma_rombo.png" alt="">Rombo</div>
+      <div><img src="assets/forma_invertido.png" alt="">Triángulo</div>
+      <div><img src="assets/forma_octagono.png" alt="">Octágono</div>
+      <div><img src="assets/forma_cuadrado.png" alt="">Cuadrado</div>
+    </div>
+  </div>
+</section>
+
+<section id="funciones">
+  <h2>Funciones principales</h2>
+  <p class="sub">Todo ocurre dentro de la experiencia VR, en paneles flotantes frente al jugador.</p>
+  <div class="grid">
+    <div class="card"><span class="ico"></span><h3>Tiempo libre y contrarreloj</h3><p>Puedes jugar sin límite de tiempo o contra reloj, con un aro cian que se va vaciando.</p></div>
+    <div class="card"><span class="ico"></span><h3>Domo reactivo</h3><p>Un domo rodea al jugador y toma el color del grupo de señales: amarillo, rojo o azul. Fuera de las actividades cambia de color como una lámpara de lava.</p></div>
+    <div class="card"><span class="ico"></span><h3>Figuras flotantes 3D</h3><p>Figuras que flotan y giran alrededor del jugador, y se pintan de verde si aciertas o de rojo si fallas.</p></div>
+    <div class="card"><span class="ico"></span><h3>Sonidos de respuesta</h3><p>Un sonido distinto para cada respuesta correcta o incorrecta.</p></div>
+    <div class="card"><span class="ico"></span><h3>Resultados con repaso</h3><p>Aciertos, tiempo total y un repaso de cada error, con la imagen, la descripción y la respuesta que diste.</p></div>
+    <div class="card"><span class="ico"></span><h3>Transiciones suaves</h3><p>El logo de Quálitas aparece al iniciar y los paneles entran y salen con fundidos.</p></div>
+    <div class="card"><span class="ico"></span><h3>Controles VR</h3><p>Manos animadas, teletransporte, giro suave o por pasos, y punteros para tocar los paneles.</p></div>
+    <div class="card"><span class="ico"></span><h3>Ciudad virtual</h3><p>Calles, conos, barricadas, postes de luz, árboles y edificios alrededor del jugador.</p></div>
+    <div class="card"><span class="ico"></span><h3>Señales configurables</h3><p>Cada señal es un ScriptableObject, así que agregar una nueva no requiere programar.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Cómo se juega</h2>
+  <p class="sub">El recorrido de una partida.</p>
+  <div class="flow">
+    <div class="step"><h3>Portada</h3><p>Pantalla de inicio de Qualigames con el logo de Quálitas.</p></div>
+    <div class="step"><h3>Elegir modo</h3><p>Tiempo libre o contrarreloj.</p></div>
+    <div class="step"><h3>Minijuegos</h3><p>Una serie de actividades al azar con su contador de aciertos.</p></div>
+    <div class="step"><h3>Fin del juego</h3><p>Aparece el panel de “Fin del juego” con un botón para ver los resultados.</p></div>
+    <div class="step"><h3>Resultados</h3><p>Aciertos, tiempo y repaso de errores. Desde ahí se regresa al menú.</p></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <h2>Galería</h2>
+  <p class="sub">Pantallas del juego y capturas renderizadas del escenario 3D del proyecto.</p>
+  <div class="gal">
+    <figure><img src="assets/portada.jpg" alt=""><figcaption>Portada: Qualigames · Señalamientos de Tránsito</figcaption></figure>
+    <figure><img src="assets/fin.jpg" alt=""><figcaption>Pantalla de fin del juego</figcaption></figure>
+    <figure><img src="assets/ciudad.jpg" alt=""><figcaption>Vista aérea de la ciudad</figcaption></figure>
+    <figure><img src="assets/plano.jpg" alt=""><figcaption>Vista superior del escenario</figcaption></figure>
+    <figure><img src="assets/vista-plaza.jpg" alt=""><figcaption>Plaza con conos y barricadas</figcaption></figure>
+    <figure><img src="assets/vista-calle.jpg" alt=""><figcaption>Calles y edificios del entorno</figcaption></figure>
+  </div>
+</section>
+
+<section id="tecnologia" class="alt">
+  <h2>Tecnología</h2>
+  <p class="sub">Hecho en Unity 6 con el stack XR de Unity. El escenario 3D se armó en Blender y se importó con glTFast.</p>
+  <div class="tech">
+    <span><b>Unity</b> 6000.5</span>
+    <span><b>C#</b></span>
+    <span><b>URP</b> Universal Render Pipeline</span>
+    <span><b>XR Interaction Toolkit</b> 3.5</span>
+    <span><b>XR Hands</b></span>
+    <span><b>OpenXR</b> + Meta</span>
+    <span><b>Oculus XR</b></span>
+    <span><b>glTFast</b></span>
+    <span><b>TextMesh Pro</b></span>
+    <span><b>Input System</b></span>
+  </div>
+  <div class="arch">
+    <div class="card"><h3>GameManager</h3><p>Controla la partida, el modo, el reloj, los aciertos y la rotación aleatoria de minijuegos.</p></div>
+    <div class="card"><h3>IMiniGame</h3><p>La interfaz común (<code>Iniciar</code>, <code>Terminar</code>, <code>GetPanel</code>) que implementan los 4 minijuegos.</p></div>
+    <div class="card"><h3>SignalData</h3><p>Un ScriptableObject por señal, con nombre, descripción, grupo e ícono.</p></div>
+    <div class="card"><h3>DomoVisualFeedback</h3><p>Cambia el color del domo y las figuras flotantes según el grupo y el resultado.</p></div>
+  </div>
+</section>
+
+<footer>
+  <img src="../assets/logo.png" alt="Quálitas"><br>
+  Qualigames · Señalamientos de Tránsito VR · Desarrollado en Unity por Jordan Gabriel<br>
+  <a href="https://github.com/Jordansom/Senalamientos_unity" target="_blank">github.com/Jordansom/Senalamientos_unity</a>
+</footer>
+
+<script src="assets/senales.js"></script>
+<script>
+const D=window.SENALES,COL={Preventiva:'var(--prev)',Restrictiva:'var(--rest)',Informativa:'var(--info)'};
+const img=s=>`assets/senales/${s.id}.png`;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+// catálogo
+const F=['Todas','Preventiva','Restrictiva','Informativa'],fil=document.getElementById('filters'),grid=document.getElementById('signs');
+function render(g){grid.innerHTML='';D.filter(s=>g==='Todas'||s.g===g).forEach(s=>{const e=document.createElement('div');e.className='sign';e.style.borderBottomColor=COL[s.g];e.innerHTML=`<img loading="lazy" src="${img(s)}" alt=""><span>${s.n}</span>`;e.onclick=()=>openM(s);grid.appendChild(e);});[...fil.children].forEach(b=>b.classList.toggle('on',b.textContent.startsWith(g)));}
+F.forEach(g=>{const b=document.createElement('button');const n=g==='Todas'?D.length:D.filter(s=>s.g===g).length;b.textContent=`${g==='Todas'?g:g+'s'} (${n})`;b.onclick=()=>render(g);fil.appendChild(b);});
+render('Todas');
+const M=document.getElementById('modal');
+function openM(s){mImg.src=img(s);mN.textContent=s.n;mG.textContent=s.g;mG.style.background=COL[s.g];mD.textContent=s.d;M.style.display='flex';}
+mClose.onclick=()=>M.style.display='none';M.onclick=e=>{if(e.target===M)M.style.display='none';};
+
+// quiz
+let ok=0,bad=0,bag=[],locked=false;
+const play=document.getElementById('play'),q=document.getElementById('q'),opts=document.getElementById('opts');
+function next(){
+  locked=false;play.classList.remove('ok','bad');
+  if(!bag.length)bag=shuffle(['img','desc']);const t=bag.pop();
+  const c=D[Math.floor(Math.random()*D.length)];
+  const o=shuffle([c,...shuffle(D.filter(s=>s.id!==c.id&&s.n!==c.n)).slice(0,3)]);
+  opts.innerHTML='';
+  if(t==='img'){hType.textContent='Quiz · ¿Qué señal es esta?';q.innerHTML=`<img src="${img(c)}" alt=""><span class="pill" style="background:${COL[c.g]}">${c.g}</span>`;}
+  else{hType.textContent='Quiz · ¿Qué señal corresponde a la descripción?';q.innerHTML=`<p class="dsc">“${c.d}”</p>`;}
+  o.forEach(s=>{const b=document.createElement('button');b.className='opt';b.innerHTML=t==='img'?s.n:`<img src="${img(s)}" alt="">`;
+    b.onclick=()=>{if(locked)return;locked=true;const r=s.id===c.id;r?ok++:bad++;hOk.textContent=ok;hBad.textContent=bad;
+      b.classList.add(r?'good':'wrong');play.classList.add(r?'ok':'bad');
+      [...opts.children].forEach((x,i)=>{if(o[i].id===c.id)x.classList.add('good');});
+      setTimeout(next,r?900:1800);};
+    opts.appendChild(b);});
+}
+next();
+</script>
+</body>
+</html>
